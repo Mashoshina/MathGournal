@@ -3,7 +3,7 @@ import { ref } from 'vue'
 import VueFeather from 'vue-feather'
 import { getUsers } from '@/api/editorApi'
 
-const emit = defineEmits(['login-success'])
+const emit = defineEmits(['login-success', 'navigate', 'back'])
 
 const username = ref('')
 const password = ref('')
@@ -67,12 +67,12 @@ async function submitLogin() {
 
 <template>
   <form class="content-block-vertical" @submit.prevent="submitLogin">
-    <button type="button" class="text-button">
+    <button type="button" class="text-button" @click="emit('back')">
       <vue-feather type="arrow-left" />
       <span class="basic-text-bold">Назад</span>
     </button>
 
-    <h1 class="text-h2">Войти в аккаунт</h1>
+    <span class="text-h2">Войти в аккаунт</span>
 
     <div class="content-block-vertical">
       <div class="content-block-vertical">
@@ -134,7 +134,7 @@ async function submitLogin() {
         </span>
       </div>
 
-      <button type="button" class="text-button">
+      <button type="button" class="text-button" @click="emit('navigate', 'password-recovery')">
         <span class="basic-text-bold">Забыл(а) пароль</span>
       </button>
 
@@ -161,7 +161,7 @@ async function submitLogin() {
 
     <div class="content-block-horizontal">
       <span class="basic-text-bold">Ещё нет аккаунта?</span>
-      <button type="button" class="text-button">
+      <button type="button" class="text-button" @click="emit('navigate', 'registration')">
         <span class="basic-text-bold">Зарегистрироваться</span>
       </button>
     </div>

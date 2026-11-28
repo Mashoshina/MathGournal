@@ -12,6 +12,8 @@ const props = defineProps({
   },
 })
 
+const emit = defineEmits(['navigate', 'back', 'login-success', 'password-reset'])
+
 const formComponents = {
   enter: EnterForm,
   register: RegisterForm,
@@ -22,7 +24,14 @@ const activeForm = computed(() => formComponents[props.mode] || EnterForm)
 </script>
 
 <template>
-  <component :is="activeForm" class="enter-register-form" />
+  <component
+    :is="activeForm"
+    class="enter-register-form"
+    @navigate="emit('navigate', $event)"
+    @back="emit('back')"
+    @login-success="emit('login-success', $event)"
+    @password-reset="emit('password-reset', $event)"
+  />
 </template>
 
 <style scoped></style>

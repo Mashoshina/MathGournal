@@ -15,9 +15,33 @@ import MainManuscriptView from '@/views/MainManuscriptView.vue'
 import AboutGournalPage from '@/views/AboutGournalPage.vue'
 import AboutGournalDetailsView from '@/views/AboutGournalDetailsView.vue'
 
+/*---------------Новые файлы----------------*/
+import EnterRegisterPage from '@/views/EnterRegisterPage.vue'
+
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
+    /*---------------Новые пути для----------------*/
+    /*---------------Страница входа----------------*/
+    {
+      path: '/enter',
+      name: 'auth-enter',
+      component: EnterRegisterPage,
+      meta: { formMode: 'enter' },
+    },
+    {
+      path: '/registration',
+      name: 'auth-registration',
+      component: EnterRegisterPage,
+      meta: { formMode: 'register' },
+    },
+    {
+      path: '/password-recovery',
+      name: 'auth-password-recovery',
+      component: EnterRegisterPage,
+      meta: { formMode: 'passwordRecovery' },
+    },
+    /*----------------------------------------------*/
     {
       path: '/',
       component: MainLayout,

@@ -3,6 +3,8 @@ import { computed, ref } from 'vue'
 import VueFeather from 'vue-feather'
 import { getUsers } from '@/api/editorApi'
 
+const emit = defineEmits(['back'])
+
 const username = ref('')
 const lastName = ref('')
 const firstName = ref('')
@@ -83,7 +85,7 @@ async function submitRegistration() {
   <form class="content-block-vertical" novalidate @submit.prevent="submitRegistration">
     <button type="button" class="text-button">
       <vue-feather type="arrow-left" />
-      <span class="basic-text-bold">Назад</span>
+      <span class="basic-text-bold" @click="emit('back')">Назад</span>
     </button>
 
     <h1 class="text-h2">Регистрация</h1>

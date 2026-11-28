@@ -3,7 +3,7 @@ import { onUnmounted, ref } from 'vue'
 import VueFeather from 'vue-feather'
 import { getUsers } from '@/api/editorApi'
 
-const emit = defineEmits(['password-reset'])
+const emit = defineEmits(['password-reset', 'back'])
 
 const step = ref(1)
 const email = ref('')
@@ -117,6 +117,8 @@ function handleBack() {
     step.value -= 1
     error.value = { field: '', message: '' }
   }
+
+  emit('back')
 }
 
 function clearError(field) {

@@ -1,11 +1,41 @@
 <script setup>
-import { ref } from 'vue'
+import { computed } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
 
 import SiteFooter from '@/components/common/SiteFooter.vue'
 import SiteHat from '@/components/common/SiteHat.vue'
 import EnterRegisterForm from '@/components/enter/EnterRegisterForm.vue'
 
-const formMode = ref('enter')
+const route = useRoute()
+const router = useRouter()
+
+const formMode = computed(() => route.meta.formMode || 'enter')
+
+const routeNames = {
+  enter: 'auth-enter',
+  registration: 'auth-registration',
+  'password-recovery': 'auth-password-recovery',
+}
+
+function navigateToForm(mode) {
+  const name = routeNames[mode]
+
+  if (name) {
+    router.push({ name })
+  }
+}
+
+function goBack() {
+  const previousPath = router.options.history.state.back
+  const authPaths = ['/enter', '/registration', '/password-recovery']
+
+  if (authPaths.includes(previousPath)) {
+    router.back()
+  } else {
+    // Например, пользователь открыл /registration напрямую.
+    router.replace({ name: 'auth-enter' })
+  }
+}
 </script>
 
 <template>
@@ -13,7 +43,7 @@ const formMode = ref('enter')
     <SiteHat :is-authenticated="false" />
 
     <main class="enter-page-content">
-      <EnterRegisterForm :mode="formMode" />
+      <EnterRegisterForm :mode="formMode" @navigate="navigateToForm" @back="goBack" />
     </main>
 
     <SiteFooter />

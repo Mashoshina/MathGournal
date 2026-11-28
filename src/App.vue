@@ -1,4 +1,5 @@
-<!-- Корневой компонент проекта: отоброжает текущую страницу -->
+<script setup></script>
+
 <template>
   <router-view />
 </template>
