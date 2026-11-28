@@ -125,12 +125,11 @@
 .navigation-big svg,
 .navigation-small svg,
 .filter-button svg {
-  width: var(--btn-icon-size);
-  height: var(--btn-icon-size);
+  width: 24px;
+  height: 24px;
   flex-shrink: 0;
   display: block;
-  fill: currentColor; /* иконка наследует цвет текста кнопки */
-  color: inherit;
+  color: currentColor;
   transition: color 0.15s ease;
 }
 

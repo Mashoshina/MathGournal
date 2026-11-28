@@ -98,7 +98,7 @@ const openAuthorization = () => {
   width: 100%;
   box-sizing: border-box;
   padding: 8px 50px;
-  border-bottom: 2px solid var(--btn-theme, var(--purple-main));
+  border-bottom: 2px solid var(--btn-theme, var(--soft-purple));
   background: white;
 }
 

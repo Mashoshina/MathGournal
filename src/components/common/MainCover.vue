@@ -95,7 +95,7 @@ const openSubmitManuscript = () => emit('submit-manuscript')
   justify-content: flex-start;
   width: 100%;
   box-sizing: border-box;
-  padding: 32px;
+  padding: 50px;
   gap: 16px;
   background: var(--theme-gradient, var(--purple-gradient));
 }
@@ -131,7 +131,7 @@ const openSubmitManuscript = () => emit('submit-manuscript')
   justify-content: flex-start;
   width: 100%;
   box-sizing: border-box;
-  padding: 16px 32px;
+  padding: 16px 50px;
   gap: 16px;
   background: var(--theme-color-soft, var(--soft-purple));
 }

@@ -4,7 +4,7 @@
 </script>
 
 <template>
-  <section class="main-description theme-main content-block-vertical">
+  <section class="main-description content-block-vertical">
     <span class="text-h2" style="color: black">О журнале</span>
 
     <div class="basic-text" style="color: black">
@@ -28,7 +28,7 @@
       </span>
     </div>
 
-    <a href="/documents/VAK2.pdf" target="_blank" rel="noopener noreferrer" class="hyperlinks main">
+    <a href="/documents/VAK2.pdf" target="_blank" rel="noopener noreferrer" class="hyperlinks">
       «Челябинский физико-математический журнал» входит в Перечень рецензируемых научных изданий, в
       которых должны быть опубликованы основные научные результаты диссертаций на соискание ученых
       степеней кандидата и доктора наук
