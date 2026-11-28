@@ -36,11 +36,15 @@ function goBack() {
     router.replace({ name: 'auth-enter' })
   }
 }
+
+function openAuthorization() {
+  router.push('/enter')
+}
 </script>
 
 <template>
   <div class="common-page theme-main">
-    <SiteHat :is-authenticated="false" />
+    <SiteHat :is-authenticated="false" @authorization="openAuthorization" />
 
     <main class="enter-page-content">
       <EnterRegisterForm :mode="formMode" @navigate="navigateToForm" @back="goBack" />

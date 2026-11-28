@@ -24,7 +24,7 @@ const props = defineProps({
 })
 
 // События, передаваемые родительскому компоненту.
-const emit = defineEmits(['notifs', 'profile', 'authtorization'])
+const emit = defineEmits(['notifs', 'profile', 'authorization'])
 
 // Обработчики нажатий.
 const openNotifications = () => {
@@ -36,7 +36,7 @@ const openProfile = () => {
 }
 
 const openAuthorization = () => {
-  emit('authtorization')
+  emit('authorization')
 }
 </script>
 
