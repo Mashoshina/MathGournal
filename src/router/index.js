@@ -6,7 +6,6 @@ import { createRouter, createWebHistory } from 'vue-router'
 import EditorLayout from '../layouts/EditorLayout.vue'
 import TaskView from '../views/TasksView.vue'
 import ManuscriptsView from '../views/ManuscriptsView.vue'
-import MainLayout from '../layouts/MainLayout.vue'
 import MainView from '../views/MainView.vue'
 
 import MainSectionsLayout from '@/layouts/MainSectionsLayout.vue'
@@ -17,6 +16,8 @@ import AboutGournalDetailsView from '@/views/AboutGournalDetailsView.vue'
 
 /*---------------Новые файлы----------------*/
 import EnterRegisterPage from '@/views/EnterRegisterPage.vue'
+import MainLayout from '@/layouts/main_page/MainLayout.vue'
+import HomePage from '@/views/main_page/HomePage.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -41,17 +42,22 @@ const router = createRouter({
       component: EnterRegisterPage,
       meta: { formMode: 'passwordRecovery' },
     },
-    /*----------------------------------------------*/
     {
       path: '/',
       component: MainLayout,
       children: [
         {
           path: '',
-          component: MainView,
+          redirect: { name: 'home' },
+        },
+        {
+          path: 'home',
+          name: 'home',
+          component: HomePage,
         },
       ],
     },
+    /*----------------------------------------------*/
     {
       path: '/manuscripts',
       component: MainSectionsLayout,
