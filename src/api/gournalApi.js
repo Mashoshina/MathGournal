@@ -112,3 +112,6 @@ export const getManuscriptsInVolume = async (volumeOrId) => {
 
   return volumeManuscripts
 }
+
+/* Функция получения рукописи по идентификатору. */
+export const getManuscriptById = (id) => api.get(`/manuscripts/${encodeURIComponent(id)}`)
