@@ -5,3 +5,7 @@ const api = axios.create({
 })
 
 export const getUsers = () => api.get('/users')
+export const getManuscripts = () => api.get('/manuscripts')
+export const getReviews = () => api.get('/reviews')
+export const getVolumes = () => api.get('/volumes')
+export const getRealeses = () => api.get('/realeses')
