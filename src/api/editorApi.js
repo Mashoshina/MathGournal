@@ -78,3 +78,37 @@ export const getLastVolumes = async () => {
     volume.vol_date > latest.vol_date ? volume : latest,
   )
 }
+
+/* Функция получения рукописей, входящих в указанный том.
+Если том не найден, выбрасывает ошибку.
+Если в томе нет рукописей, выбрасывает ошибку.
+Если рукописи не найдены, выбрасывает ошибку. */
+export const getManuscriptsInVolume = async (volumeOrId) => {
+  let volume = volumeOrId
+
+  if (typeof volumeOrId === 'string') {
+    const { data: volumes } = await getVolumes()
+    volume = volumes.find((item) => item.id === volumeOrId)
+
+    if (!volume) {
+      throw new Error(`Том с идентификатором ${volumeOrId} не найден`)
+    }
+  }
+
+  if (!Array.isArray(volume?.manuscs_id) || volume.manuscs_id.length === 0) {
+    throw new Error('В указанном томе нет рукописей')
+  }
+
+  const { data: manuscripts } = await getManuscripts()
+  const manuscriptsById = new Map(manuscripts.map((manuscript) => [manuscript.id, manuscript]))
+
+  const volumeManuscripts = volume.manuscs_id
+    .map((manuscriptId) => manuscriptsById.get(manuscriptId))
+    .filter(Boolean)
+
+  if (volumeManuscripts.length === 0) {
+    throw new Error('Для указанного тома рукописи не найдены')
+  }
+
+  return volumeManuscripts
+}
