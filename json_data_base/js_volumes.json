@@ -2,6 +2,7 @@
   {
     "id": "vol-0001-j5lop",
     "vol_num": 1,
+    "vol_state": "publish",
     "vol_date": "2024-07-11",
     "rel_id": "rel-0001-r06hj",
     "manuscs_id": ["man-2024-001-ph"],
@@ -12,6 +13,7 @@
   {
     "id": "vol-0002-j5ldm",
     "vol_num": 2,
+    "vol_state": "publish",
     "vol_date": "2024-08-11",
     "rel_id": "rel-0001-r06hj",
     "manuscs_id": ["man-2024-002-mt"],
@@ -22,6 +24,7 @@
   {
     "id": "vol-0003-j0kju",
     "vol_num": 1,
+    "vol_state": "publish",
     "vol_date": "2025-09-03",
     "rel_id": "rel-0002-4jk6",
     "manuscs_id": ["man-2024-003-as", "man-2024-009-dm"],
