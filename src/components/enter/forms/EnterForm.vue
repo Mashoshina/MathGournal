@@ -1,7 +1,7 @@
 <script setup>
 import { ref } from 'vue'
 import VueFeather from 'vue-feather'
-import { getUsers } from '@/api/editorApi'
+import { getUsers } from '@/api/gournalApi'
 
 const emit = defineEmits(['login-success', 'navigate', 'back'])
 
