@@ -83,7 +83,7 @@ const router = createRouter({
           },
         },
         {
-          path: 'archive/:releaseId/:volumeId',
+          path: 'archive/:archiveKey',
           name: 'archive-volume',
           component: VolumePage,
         },

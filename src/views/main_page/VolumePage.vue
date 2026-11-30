@@ -26,23 +26,47 @@ onMounted(async () => {
   loadError.value = ''
 
   try {
+    const match = route.params.archiveKey.match(/^realese(\d+)_volume(\d+)$/i)
+
+    if (!match) {
+      throw new Error('Некорректный адрес тома и выпуска.')
+    }
+
+    const [, releaseNumber, volumeNumber] = match
     const [{ data: releases }, { data: volumes }] = await Promise.all([getRealeses(), getVolumes()])
 
-    release.value = releases.find((item) => item.id === route.params.releaseId) || null
-    volume.value = volumes.find((item) => item.id === route.params.volumeId) || null
+    const matchingReleases = releases.filter(
+      (item) => item.rel_state === 'publish' && Number(item.rel_num) === Number(releaseNumber),
+    )
 
-    if (!release.value || !volume.value) {
-      throw new Error('Выпуск или том не найден.')
+    const matchingPairs = matchingReleases.flatMap((item) => {
+      const matchingVolumes = volumes.filter(
+        (volumeItem) =>
+          volumeItem.vol_state === 'publish' &&
+          Number(volumeItem.vol_num) === Number(volumeNumber) &&
+          (volumeItem.rel_id === item.id || item.vols_id?.includes(volumeItem.id)),
+      )
+
+      return matchingVolumes.map((volumeItem) => ({
+        release: item,
+        volume: volumeItem,
+      }))
+    })
+
+    if (matchingPairs.length === 0) {
+      throw new Error('Том или выпуск не найден.')
     }
 
-    if (
-      volume.value.rel_id !== release.value.id &&
-      !release.value.vols_id?.includes(volume.value.id)
-    ) {
-      throw new Error('Указанный том не относится к выбранному выпуску.')
+    if (matchingPairs.length > 1) {
+      throw new Error(
+        'Найдено несколько выпусков с такими номерами. Для однозначного адреса добавьте год выпуска.',
+      )
     }
+
+    release.value = matchingPairs[0].release
+    volume.value = matchingPairs[0].volume
   } catch (error) {
-    loadError.value = error.message || 'Не удалось загрузить выпуск и том.'
+    loadError.value = error.message || 'Не удалось загрузить том и выпуск.'
   } finally {
     isLoading.value = false
   }

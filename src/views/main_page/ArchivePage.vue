@@ -11,29 +11,15 @@ const archiveYears = ref([])
 const isLoading = ref(true)
 const loadError = ref('')
 
-const breadcrumbs = [
-  { label: 'Главная', to: '/home' },
-  { label: 'Архив', to: null },
-]
-
 function goBack() {
   router.back()
 }
 
 function openVolume(release, volume) {
-  const entryLabel = `Том ${release.rel_num}, выпуск ${volume.vol_num}`
-
   router.push({
     name: 'archive-volume',
     params: {
-      releaseId: release.id,
-      volumeId: volume.id,
-    },
-    query: {
-      crumbs: JSON.stringify([
-        ...breadcrumbs.filter((item) => item.to),
-        { label: entryLabel, to: null },
-      ]),
+      archiveKey: `realese${release.rel_num}_volume${volume.vol_num}`,
     },
   })
 }
