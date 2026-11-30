@@ -13,6 +13,12 @@ import MainManuscInfoPage from '@/views/main_page/MainManuscInfoPage.vue'
 import ArchivePage from '@/views/main_page/ArchivePage.vue'
 import VolumePage from '@/views/main_page/VolumePage.vue'
 
+import AboutPage from '@/views/main_page/about_gournal/AboutPage.vue'
+import PoliticsPage from '@/views/main_page/about_gournal/PoliticsPage.vue'
+import AboutManuscsSentPage from '@/views/main_page/about_gournal/AboutManuscsSentPage.vue'
+import AboutContactsPage from '@/views/main_page/about_gournal/AboutContactsPage.vue'
+import AboutOtherPage from '@/views/main_page/about_gournal/AboutOtherPage.vue'
+
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
@@ -77,6 +83,31 @@ const router = createRouter({
           path: 'archive/:archiveKey',
           name: 'archive-volume',
           component: VolumePage,
+        },
+        {
+          path: 'about-us',
+          name: 'about-us',
+          component: AboutPage,
+        },
+        {
+          path: 'gournal-politic',
+          name: 'gournal-politic',
+          component: PoliticsPage,
+        },
+        {
+          path: 'about-manuscript-sending',
+          name: 'about-manuscript-sending',
+          component: AboutManuscsSentPage,
+        },
+        {
+          path: 'gournal-contacts',
+          name: 'gournal-contacts',
+          component: AboutContactsPage,
+        },
+        {
+          path: 'about-other',
+          name: 'about-other',
+          component: AboutOtherPage,
         },
       ],
     },

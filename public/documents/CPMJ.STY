@@ -1,0 +1,329 @@
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  % Style-file CPMJ.sty for
+  %
+  %
+  %      Chelyabinsk Physiscal and Mathematical Journal
+  %
+  %
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  %
+  % !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+  %                пожалуйста, не измен йте этот файл
+  % !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+  % если вам необходимо что-то добавить,
+  % включите это в начало статьи непосредственно ...
+  %
+  % !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+  %
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  % new commands:
+  %
+  % \ack{}         сноска без номера
+  % \maketitle     эта команда переопределена... она показывает
+  %                только \author и \title и чистит счетчики
+  %                (lemma, theorems, footnotes, equations etc.)
+  % \address{}     не очень важно  ...
+  % \caption{}{}   подпись под picture или  table
+  % \section, \subsection, ...
+  %                переопределены
+  % theorem,lemma,remark,definition,example,proposition
+  %                имеют новое окружение
+  % \R,\N,\Z,\CP    хорошо известные множества
+  %
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  \typeout{}
+  \typeout{Document Style option `CPMJ.sty'}
+  \typeout{}
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  %
+  % !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+  %              пожалуйста не измен йте этот файл
+  % !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+  %
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+  \usepackage{ifthen,latexsym}
+
+  \normalsize % фонт по умолчанию
+  \setlength{\hoffset}{-1.4cm } % {сдвиг страницы в целом
+  \setlength{\voffset}{-1.3cm} % }
+  \setlength{\evensidemargin}{16.9mm} % {отступ от кра  бумаги
+  \setlength{\oddsidemargin}{18mm} % }
+  \setlength{\topmargin}{-5.6mm} % {размер верхнего пол }
+  \setlength{\headheight}{13pt} % {размер места, отводимого на колонтитул}
+  \setlength{\headsep}{1pc} % {отступ между колонтитулом и основным текстом}
+  \setlength{\textheight}{253.6mm} % {полна  высота текста на странице}
+  \setlength{\textwidth}{157.1mm} % {ширина текста на странице}
+  \setlength{\footskip}{8.5cm} % {рассто ние между текстом и нижним
+                               %  колонтитулом}
+  \setlength{\parindent}{6.5mm} % {величина абзацного отступа}
+  %\renewcommand{\baselinestretch}{0.85} % {интервалы между строками}
+  %
+  % {параметры настройки вертикальных пробелов в формулах
+  \abovedisplayskip=12pt plus 3pt minus 3pt
+  \belowdisplayskip=12pt plus 3pt minus 3pt
+  \abovedisplayshortskip=0pt plus 3pt
+  \belowdisplayshortskip=6pt plus 3pt
+  % }
+\renewcommand{\@evenfoot}{{{\scriptsize Челябинский физико-математический журнал.\,Том\,1,\,выпуск\,1.}\hfil}}
+\renewcommand{\@oddfoot}{{\hfil{\scriptsize Челябинский физико-математический журнал.\,Том\,1,\,выпуск\,1.}}}
+  \renewcommand{\@oddhead}%
+  {\raisebox{0pt}[\headheight][0pt]%
+  {\vbox{\hbox to \textwidth{\strut\hfil\rightmark\hfil\thepage}\hrule}}%
+  }%
+  \renewcommand{\@evenhead}%
+  {\raisebox{0pt}[\headheight][0pt]%
+  {\vbox{\hbox to \textwidth{\thepage\hfil\strut\leftmark\hfil}\hrule}}%
+  }%
+  %
+  %}
+  %\pagestyle{plain}
+  %\pagestyle{headings}
+  %
+  % {параметры настройки плавающих объектов
+  \setcounter{totalnumber}{4}
+  \setcounter{topnumber}{4}
+  \setcounter{bottomnumber}{4}
+  \renewcommand{\textfraction}{0.01}
+  \renewcommand{\topfraction}{0.99}
+  \renewcommand{\bottomfraction}{0.99}
+  % }
+  %
+  \newcommand{\sectspacm}{\hspace*{-\medskipamount}}
+  \newcommand{\sectspacp}{\hspace*{\medskipamount}}
+  \renewcommand{\thesection}{\arabic{section}.\sectspacm}
+  \renewcommand{\section}{\@startsection%
+    {section}%
+    {1}%
+    {0mm}%
+    {\baselineskip}%
+    {0.5\baselineskip}%
+    {\normalfont\large\bf}}
+  %
+  \renewcommand{\thesubsection}{\thesection\sectspacp\arabic{subsection}.%
+  \sectspacm}
+  \renewcommand{\subsection}{\@startsection%
+    {subsection}%
+    {2}%
+    {0mm}%
+    {\baselineskip}%
+    {0.5\baselineskip}%
+    {\normalfont\normalsize\bf}}
+  %
+  \renewcommand{\thesubsubsection}{\thesubsection\sectspacp%
+  \arabic{subsubsection}.\sectspacm}
+  \renewcommand{\subsubsection}{\@startsection%
+    {subsubsection}%
+    {3}%
+    {0mm}%
+    {\baselineskip}%
+    {0.5\baselineskip}%
+    {\normalfont\normalsize\bf}}
+  %
+  \def\fnote#1#2{\insert\footins\bgroup
+    \interlinepenalty\interfootnotelinepenalty
+    \baselineskip=11pt
+    {\footnotesize #2}\vskip 5truept\egroup}
+  \newcommand{\ack}[1]%
+    {\fnote{}{#1}}
+  %
+  \newcommand{\address}[1]%
+    {\medskip\bigskip\noindent \small{#1}}
+
+  \newsavebox{\tempbox}
+  \newlength{\mycaptionwidth}
+  \setlength{\mycaptionwidth}{\linewidth}
+  %\setlength{\mycaptionwidth}{13.2cm}
+  \def\caption#1#2{
+    \par\vspace{10pt}\sbox{\tempbox}{{#1 #2}}
+    {\ifthenelse{\lengthtest{\wd\tempbox  = \mycaptionwidth}}
+    {\sbox{\tempbox}{#1\ }
+    \addtolength{\mycaptionwidth}{-\wd\tempbox}
+    \mbox{#1\ }\parbox[t]{\mycaptionwidth}{#2}}
+    {\begin{center}#1 #2\end{center}}}
+    \bigskip}
+  %
+  \newcounter{theocounter}
+  \newcounter{lemcounter}
+  \newcounter{remcounter}
+  \newcounter{defcounter}
+  \newcounter{examcounter}
+  \newcounter{propcounter}
+  \newcounter{corcounter}
+  %
+	
+  \newenvironment{theorem}
+  {\refstepcounter{theocounter}\par\addvspace{3mm}\noindent%
+  {\bf Теорема \thetheocounter.\ }\begin{it}}{\end{it}\par\addvspace{3mm}}
+  %
+  \newenvironment{lemma}
+  {\refstepcounter{lemcounter}\par\addvspace{3mm}\noindent
+  {\bf Лемма \thelemcounter.\ }\begin{it}}{\end{it}\par\addvspace{3mm}}
+  %
+  \newenvironment{remark}
+  {\refstepcounter{remcounter}\par\addvspace{3mm}\noindent
+  {\bf Замечание \theremcounter.\ }}{\par\addvspace{3mm}}%
+  {\par\addvspace{3mm}}%
+  %
+  \newenvironment{definition}
+  {\refstepcounter{defcounter}\par\addvspace{3mm}\noindent
+  {\bf Определение \thedefcounter.\ }\begin{it}}{\end{it}\par\addvspace{3mm}}
+  %
+  \newenvironment{example}
+  {\refstepcounter{examcounter}\par\addvspace{3mm}\noindent
+  {\bf Пример \theexamcounter.\ }}{\par\addvspace{3mm}}
+  %
+  \newenvironment{proposition}
+  {\refstepcounter{propcounter}\par\addvspace{3mm}\noindent
+  {\bf Предложение \thepropcounter.\ }\begin{it}}{\end{it}\par\addvspace{3mm}}
+  %
+  \newenvironment{corollary}
+  {\refstepcounter{corcounter}\par\addvspace{3mm}\noindent%
+  {\bf Следствие \thecorcounter.\ }\begin{it}}{\end{it}
+  \par\addvspace{3mm}}
+  %
+	
+	\newenvironment{eproof}
+  {\refstepcounter{theocounter}\par\addvspace{3mm}\noindent%
+  {\it Proof.}\begin{rm}}{\end{rm}$\Box$\par\addvspace{3mm}}
+  %
+	
+\newenvironment{etheorem}
+  {\refstepcounter{theocounter}\par\addvspace{3mm}\noindent%
+  {\bf Theorem \thetheocounter.\ }\begin{it}}{\end{it}\par\addvspace{3mm}}
+  %
+  \newenvironment{elemma}
+  {\refstepcounter{lemcounter}\par\addvspace{3mm}\noindent
+  {\bf Lemma \thelemcounter.\ }\begin{it}}{\end{it}\par\addvspace{3mm}}
+  %
+  \newenvironment{eremark}
+  {\refstepcounter{remcounter}\par\addvspace{3mm}\noindent
+  {\bf Remark \theremcounter.\ }}{\par\addvspace{3mm}}%
+  {\par\addvspace{3mm}}%
+  %
+  \newenvironment{edefinition}
+  {\refstepcounter{defcounter}\par\addvspace{3mm}\noindent
+  {\bf Definition \thedefcounter.\ }\begin{it}}{\end{it}\par\addvspace{3mm}}
+  %
+  \newenvironment{eexample}
+  {\refstepcounter{examcounter}\par\addvspace{3mm}\noindent
+  {\bf Example \theexamcounter.\ }}{\par\addvspace{3mm}}
+  %
+  \newenvironment{eproposition}
+  {\refstepcounter{propcounter}\par\addvspace{3mm}\noindent
+  {\bf Proposition \thepropcounter.\ }\begin{it}}{\end{it}\par\addvspace{3mm}}
+  %
+  \newenvironment{ecorollary}
+  {\refstepcounter{corcounter}\par\addvspace{3mm}\noindent%
+  {\bf Corollary \thecorcounter.\ }\begin{it}}{\end{it}
+  \par\addvspace{3mm}}
+	%
+  \setcounter{tocdepth}{0}
+  %
+  \renewcommand{\contentsname}{{\bfseries\LARGE Оглавление} \vspace*{8ex}}%
+  %
+  \newcommand{\toceintrag}{%
+  \addcontentsline{toc}{chapter}{%
+  \protect\noindent\protect\textbf{\@title}\\[0.5ex]%
+  \protect\noindent\protect\textit{\@author}%
+  \unhbox \voidb@x \cleaders \hbox%
+   {$\mathsurround \z@ \mkern 3.5mu.\mkern 3.5mu$}\hfill \kern \z@%
+  }%
+  \addtocontents{toc}{\protect\\[2ex]}%
+  }%
+  %
+  \def\mybreak{\\}%
+  %
+  \renewcommand{\maketitle}{%
+  \setcounter{footnote}{0}%
+  \setcounter{section}{0}%
+  \setcounter{equation}{0}%
+  \setcounter{theocounter}{0}%
+  \setcounter{lemcounter}{0}%
+  \setcounter{remcounter}{0}%
+  \setcounter{defcounter}{0}%
+  \setcounter{examcounter}{0}%
+  \setcounter{propcounter}{0}%
+  \setcounter{corcounter}{0}%
+    {\noindent\large\textbf{\@title}\hfill\par\vskip.5cm}%
+	 \medskip%
+		{\noindent\textbf{\@author}\hfill\par}%
+     \def\mybreak{ }%
+  \toceintrag%
+  \def\mybreak{\\}
+  }%
+  %
+  %\renewcommand{\refname}{\normalfont\large\bf Список литературы}
+  %
+  %
+  \newcommand{\R}{\mathbb{R}}
+  \newcommand{\N}{\mathbb{N}}
+  \newcommand{\Z}{\mathbb{Z}}
+  \newcommand{\CP}{\mathbb{C}}
+  %символ номера
+  %\newcommand\No{\char"9D}
+  %символ параграфа
+  %\newcommand\Paragraph{\char"9F}
+  \newcommand\Paragraph{\textsection}
+  %
+
+  \@ifundefined{keywordsname}%
+  {\def\keywordsname{Keywords}}{\relax}%
+  %
+  \newcommand{\keywords}[1]{\typeout{\keywordsname}%
+           \@beginparpenalty\@lowpenalty
+           {{\footnotesize\it\parindent 0pt\relax{\mbox{~~~~~~~~}%
+           \bf Kлючевые слова:~}#1}}}%
+  %
+	\@ifundefined{ekeywordsname}%
+  {\def\ekeywordsname{eKeywords}}{\relax}%
+  %
+  \newcommand{\ekeywords}[1]{\typeout{\ekeywordsname}%
+           \@beginparpenalty\@lowpenalty
+           {{\footnotesize\it\parindent 0pt\relax{\mbox{~~~~~~~~}%
+           \bf Keywords:~}#1}}}%
+  %
+  %           {\ack{\footnotesize\it\parindent 0pt\relax{\mbox{~~~~~~~~}%
+
+  %
+  %%%%%%%%%%%%%%%%%%%%%
+  \newenvironment{summary}[1]{{\sf SUMMARY\\{\mbox{~~~~~~~}}}#1}{}
+  %
+  \renewcommand\abstractname{}%
+  %
+  \if%
+    \renewenvironment{abstract}{%
+      \null\vfil
+      \@beginparpenalty\@lowpenalty
+           {\par\vfil\null}%
+  \else
+    \renewenvironment{abstract}{%
+      \if@twocolumn
+        \section*{\abstractname}%
+      \else
+        \small
+        \quotation
+      \fi}
+      {\if@twocolumn\else\endquotation\fi}
+  \fi
+
+
+
+    \renewcommand\newblock{\hskip .11em plus .33em minus .07em}
+    \sloppy\clubpenalty4000\widowpenalty4000
+    \sfcode`\.=1000\relax
+
+
+  \def\@biblabel#1{\hfill #1.}
+
+
+
+
+
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  %
+  % !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+  %              пожалуйста, не измен йте этот файл
+  % !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+  %
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

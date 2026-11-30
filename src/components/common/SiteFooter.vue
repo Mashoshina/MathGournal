@@ -42,29 +42,35 @@
     <div class="content-block-horizontal site-footer-links">
       <div class="content-block-vertical site-footer-links-column">
         <span class="text-h2">Политики</span>
-        <a href="#" class="hyperlinks"> Политики разделов журнала </a>
-        <a href="#" class="hyperlinks"> Политика открытого доступа </a>
-        <a href="#" class="hyperlinks"> Политика проверки на плагиат </a>
+        <a href="/gournal-politic#section-policy" class="hyperlinks"> Политики разделов журнала </a>
+        <a href="/gournal-politic#open-access" class="hyperlinks"> Политика открытого доступа </a>
+        <a href="/gournal-politic#plagiarism" class="hyperlinks"> Политика проверки на плагиат </a>
       </div>
       <div class="content-block-vertical site-footer-links-column">
         <span class="text-h2">Отправка статей</span>
-        <a href="#" class="hyperlinks"> Отправка статей через интернет </a>
-        <a href="#" class="hyperlinks"> Руководство для авторов </a>
-        <a href="#" class="hyperlinks"> Правила рецензирования </a>
-        <a href="#" class="hyperlinks"> Заявления о конфиденциальности </a>
+        <a href="/about-manuscript-sending#online-submission" class="hyperlinks">
+          Отправка статей через интернет
+        </a>
+        <a href="/about-manuscript-sending#author-guide" class="hyperlinks">
+          Руководство для авторов
+        </a>
+        <a href="/about-manuscript-sending#review-policy" class="hyperlinks">
+          Правила рецензирования
+        </a>
+        <a href="/about-manuscript-sending#privacy" class="hyperlinks">
+          Заявления о конфиденциальности
+        </a>
       </div>
       <div class="content-block-vertical site-footer-links-column">
         <span class="text-h2">Люди</span>
-        <a href="#" class="hyperlinks">Контакты</a>
-        <a href="#" class="hyperlinks">Редакция</a>
-        <a href="#" class="hyperlinks"> Правила рецензирования </a>
-        <a href="#" class="hyperlinks"> Заявления о конфиденциальности </a>
+        <a href="/gournal-contacts#contacts" class="hyperlinks">Контакты</a>
+        <a href="/gournal-contacts#editorial-board" class="hyperlinks">Редакция</a>
       </div>
       <div class="content-block-vertical site-footer-links-column">
         <span class="text-h2">Прочее</span>
-        <a href="#" class="hyperlinks">Карта сайта</a>
-        <a href="#" class="hyperlinks">Об издательстве</a>
-        <a href="#" class="hyperlinks">Прочее</a>
+        <a href="/about-other#sitemap" class="hyperlinks">Карта сайта</a>
+        <a href="/about-other#publishing-system" class="hyperlinks">Об издательстве</a>
+        <a href="/about-other#sponsors" class="hyperlinks">Спонсоры и издатель журнала</a>
       </div>
     </div>
 

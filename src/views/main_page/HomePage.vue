@@ -37,11 +37,15 @@ function goToCurrentVolume() {
 function openArchive() {
   router.push({ name: 'archive' })
 }
+
+function openAbout() {
+  router.push({ name: 'about-us' })
+}
 </script>
 
 <template>
   <main class="main-page-central-body">
-    <MainCover @current-volume="goToCurrentVolume" @archive="openArchive" />
+    <MainCover @current-volume="goToCurrentVolume" @archive="openArchive" @about="openAbout" />
     <div class="main-page-content-container">
       <MainDescription />
       <span class="text-h2"> Текущий выпуск и том </span>
