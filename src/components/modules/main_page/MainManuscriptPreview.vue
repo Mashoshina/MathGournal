@@ -1,6 +1,7 @@
 <script setup>
 import { computed, onMounted, ref, watch } from 'vue'
 import { getManuscriptById, getUsers } from '@/api/gournalApi'
+import { useRoute } from 'vue-router'
 
 const props = defineProps({
   manuscriptId: {
@@ -20,6 +21,7 @@ const props = defineProps({
 const manuscript = ref(null)
 const authors = ref([])
 const loadError = ref(false)
+const route = useRoute()
 
 async function loadManuscript() {
   loadError.value = false
@@ -59,13 +61,32 @@ const showRemoveButton = computed(() => isSaved.value)
 onMounted(loadManuscript)
 
 watch(() => props.manuscriptId, loadManuscript)
+
+const parentBreadcrumbs = computed(() =>
+  route.matched.flatMap((record) => {
+    const breadcrumb = record.meta.breadcrumb
+    if (!breadcrumb) return []
+
+    const items = typeof breadcrumb === 'function' ? breadcrumb(route) : [breadcrumb]
+    return Array.isArray(items) ? items : [items]
+  }),
+)
 </script>
 
 <template>
   <article v-if="manuscript" class="manuscript-preview">
     <div class="manuscript-preview-info">
       <div class="content-block-vertical">
-        <router-link :to="`/manuscripts/view/${manuscript.id}`" class="hyperlinks main">
+        <router-link
+          :to="{
+            path: `/${encodeURIComponent(manuscript.manusc_title)}`,
+            query: {
+              id: manuscript.id,
+              crumbs: JSON.stringify(parentBreadcrumbs),
+            },
+          }"
+          class="hyperlinks main"
+        >
           {{ manuscript.manusc_title }}
         </router-link>
 

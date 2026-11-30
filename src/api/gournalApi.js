@@ -115,3 +115,5 @@ export const getManuscriptsInVolume = async (volumeOrId) => {
 
 /* Функция получения рукописи по идентификатору. */
 export const getManuscriptById = (id) => api.get(`/manuscripts/${encodeURIComponent(id)}`)
+
+export const updateUser = (id, changes) => api.patch(`/users/${encodeURIComponent(id)}`, changes)

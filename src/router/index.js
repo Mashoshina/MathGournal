@@ -18,6 +18,7 @@ import EnterRegisterPage from '@/views/EnterRegisterPage.vue'
 import MainLayout from '@/layouts/main_page/MainLayout.vue'
 import HomePage from '@/views/main_page/HomePage.vue'
 import CurentVolumePage from '@/views/main_page/CurentVolumePage.vue'
+import MainManuscInfoPage from '@/views/main_page/MainManuscInfoPage.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -54,11 +55,22 @@ const router = createRouter({
           path: 'home',
           name: 'home',
           component: HomePage,
+          meta: {
+            breadcrumb: { label: 'Главная', to: '/home' },
+          },
         },
         {
           path: 'curent-volume',
           name: 'current-volume',
           component: CurentVolumePage,
+          meta: {
+            breadcrumb: { label: 'Текущий выпуск', to: '/curent-volume' },
+          },
+        },
+        {
+          path: '/:manuscriptTitle',
+          name: 'manuscript-info',
+          component: MainManuscInfoPage,
         },
       ],
     },
