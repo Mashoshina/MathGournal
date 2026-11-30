@@ -70,24 +70,39 @@ watch(() => props.manuscriptId, loadManuscript)
         </router-link>
 
         <span class="basic-text-bold">Авторы:</span>
-
-        <ul class="basic-text" style="color: black">
+        <ul class="basic-text" style="color: black; margin: 0px">
           <li v-for="author in authors" :key="author.id">
             {{ author.last_name }} {{ author.first_name }} {{ author.patronymic }}
           </li>
         </ul>
       </div>
 
-      <div class="content-block-horizontal manuscript-actions">
-        <button v-if="showSaveButton" type="button" class="text-button">
+      <div class="content-block-horizontal" style="margin-top: auto; margin-left: auto">
+        <button
+          v-if="showSaveButton"
+          type="button"
+          class="text-button"
+          style="text-decoration: none"
+        >
           <span class="basic-text-bold">Сохранить рукопись</span>
         </button>
 
-        <button v-if="showRemoveButton" type="button" class="text-button">
+        <button
+          v-if="showRemoveButton"
+          type="button"
+          class="text-button"
+          style="text-decoration: none"
+        >
           <span class="basic-text-bold">Убрать из сохранённых</span>
         </button>
 
-        <a v-if="downloadUrl" :href="downloadUrl" download class="text-button manuscript-download">
+        <a
+          v-if="downloadUrl"
+          :href="downloadUrl"
+          download
+          class="text-button"
+          style="text-decoration: none; margin-top: auto; margin-left: auto"
+        >
           <span class="basic-text-bold">Скачать рукопись</span>
         </a>
       </div>
@@ -104,8 +119,8 @@ watch(() => props.manuscriptId, loadManuscript)
 .manuscript-preview {
   display: flex;
   flex-direction: row;
-  align-items: flex-start;
-  justify-content: space-between;
+  align-items: center;
+  justify-content: flex-start;
   gap: 48px;
   box-sizing: border-box;
   width: 100%;
@@ -118,8 +133,8 @@ watch(() => props.manuscriptId, loadManuscript)
 .manuscript-preview-info {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  justify-content: flex-start;
+  align-items: flex-end;
+  justify-content: flex-end;
   gap: 16px;
   width: 100%;
   height: fit-content;
@@ -149,7 +164,7 @@ watch(() => props.manuscriptId, loadManuscript)
   text-decoration: none;
 }
 
-@media (max-width: 1100px) {
+@media (max-width: 1000px) {
   .manuscript-preview {
     gap: 16px;
     padding: 8px 16px;
@@ -170,7 +185,7 @@ watch(() => props.manuscriptId, loadManuscript)
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 800px) {
   .manusc-cover {
     display: none;
   }

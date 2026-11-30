@@ -69,7 +69,7 @@
     </div>
 
     <!-- Логотип -->
-    <img alt="foot-logo" class="site-footer-logo" />
+    <img src="@/assets/footer-logo.png" class="site-footer-logo" />
   </footer>
 </template>
 
@@ -121,12 +121,13 @@
 /* Логотип */
 .site-footer-logo {
   display: block;
-  width: 120px;
+  width: 80px;
   max-width: 100%;
   height: auto;
   object-fit: contain;
   flex: 0 0 auto;
   margin-left: auto;
+  margin-top: 16px;
 }
 
 /* Адаптация для мобильных устройств */
@@ -152,7 +153,8 @@
   }
 
   .site-footer-logo {
-    width: 100px;
+    width: 40px;
+    margin-top: 8px;
   }
 }
 </style>

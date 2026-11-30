@@ -22,6 +22,21 @@ const props = defineProps({
   },
 })
 
+const sectionNames = {
+  congrat: 'Поздравительный',
+  astronomy: 'Астрономия',
+  dyn_multi_media: 'Динамика многофазных сред',
+  math: 'Математика',
+  math_model: 'Математическое моделирование',
+  mechanic: 'Механика',
+  it: 'Информатика, вычислительная техника и управление',
+  physic: 'Физика',
+}
+
+const readableSections = computed(() =>
+  (props.volume?.vol_sections ?? []).map((section) => sectionNames[section] || section).join(', '),
+)
+
 const coverUrl = computed(() => {
   if (!props.volume?.vol_cover) return ''
   return `/${props.volume.vol_cover.replace(/^\/+/, '')}`
@@ -40,22 +55,22 @@ const coverUrl = computed(() => {
 
       <div class="content-block-vertical volume-info">
         <span class="text-h2">
-          Выпуск {{ release.rel_num }} ({{ release.rel_year }} | Том {{ volume.vol_num }})
+          Том {{ release.rel_num }} ({{ release.rel_year }}) | Выпуск {{ volume.vol_num }}
         </span>
 
         <div>
-          <span class="basic-text-bold">Дата публикации выпуска: </span>
+          <span class="basic-text-bold">Дата публикации тома: </span>
           <span class="basic-text">{{ release.rel_date }}</span>
         </div>
 
         <div>
-          <span class="basic-text-bold">Дата публикации тома: </span>
+          <span class="basic-text-bold">Дата публикации выпуска: </span>
           <span class="basic-text">{{ volume.vol_date }}</span>
         </div>
 
-        <div v-if="volume.vol_sections?.length" class="content-block-horizontal">
-          <span class="basic-text-bold">Разделы:</span>
-          <span class="basic-text">{{ volume.vol_sections.join(', ') }}</span>
+        <div v-if="volume.vol_sections?.length">
+          <span class="basic-text-bold">Разделы: </span>
+          <span class="basic-text">{{ readableSections }}</span>
         </div>
       </div>
     </div>

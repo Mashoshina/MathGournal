@@ -7,7 +7,7 @@
     "rel_id": "rel-0001-r06hj",
     "manuscs_id": ["man-2024-001-ph"],
     "vol_sections": ["physic"],
-    "vol_cover": "files/volume_covers/Обложка.jpg",
+    "vol_cover": "../public/volume_covers/Обложка.jpg",
     "note": ""
   },
   {
@@ -18,7 +18,7 @@
     "rel_id": "rel-0001-r06hj",
     "manuscs_id": ["man-2024-002-mt"],
     "vol_sections": ["math"],
-    "vol_cover": "files/volume_covers/Обложка.jpg",
+    "vol_cover": "../public/volume_covers/Обложка.jpg",
     "note": ""
   },
   {
@@ -29,7 +29,7 @@
     "rel_id": "rel-0002-4jk6",
     "manuscs_id": ["man-2024-003-as", "man-2024-009-dm"],
     "vol_sections": ["congrat", "astronomy"],
-    "vol_cover": "files/volume_covers/Обложка.jpg",
+    "vol_cover": "../public/volume_covers/Обложка.jpg",
     "note": "В честь юбилея профессора Л. Д. Ландау"
   }
 ]
