@@ -3,15 +3,6 @@
 и защищает маршруты от неавторизованного доступа. */
 
 import { createRouter, createWebHistory } from 'vue-router'
-import EditorLayout from '../layouts/EditorLayout.vue'
-import TaskView from '../views/TasksView.vue'
-import ManuscriptsView from '../views/ManuscriptsView.vue'
-
-import MainSectionsLayout from '@/layouts/MainSectionsLayout.vue'
-import MainManuscriptView from '@/views/MainManuscriptView.vue'
-
-import AboutGournalPage from '@/views/AboutGournalPage.vue'
-import AboutGournalDetailsView from '@/views/AboutGournalDetailsView.vue'
 
 /*---------------Новые файлы----------------*/
 import EnterRegisterPage from '@/views/EnterRegisterPage.vue'
@@ -90,56 +81,6 @@ const router = createRouter({
       ],
     },
     /*----------------------------------------------*/
-    {
-      path: '/manuscripts',
-      component: MainSectionsLayout,
-      children: [
-        {
-          path: 'view/:id',
-          component: MainManuscriptView,
-        },
-      ],
-    },
-    {
-      path: '/about',
-      component: MainSectionsLayout,
-      children: [
-        {
-          path: '',
-          component: AboutGournalPage,
-        },
-        {
-          path: ':section',
-          component: AboutGournalDetailsView,
-        },
-      ],
-    },
-    {
-      path: '/editor',
-      component: EditorLayout,
-      children: [
-        {
-          path: 'tasks',
-          component: TaskView,
-        },
-        {
-          path: 'tasks/:id',
-          component: () => import('../views/TaskDetailsView.vue'),
-        },
-        {
-          path: 'manuscripts',
-          component: ManuscriptsView,
-        },
-        {
-          path: 'manuscripts/:id',
-          component: () => import('../views/ManuscriptsDetailView.vue'),
-        },
-        {
-          path: 'analytics',
-          component: () => import('../views/AnalyticsView.vue'),
-        },
-      ],
-    },
   ],
 })
 

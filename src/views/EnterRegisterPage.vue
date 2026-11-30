@@ -53,7 +53,12 @@ function openAuthorization() {
     <SiteHat :is-authenticated="false" @authorization="openAuthorization" />
 
     <main class="enter-page-content">
-      <EnterRegisterForm :mode="formMode" @navigate="navigateToForm" @back="goBack" />
+      <EnterRegisterForm
+        :mode="formMode"
+        @navigate="navigateToForm"
+        @back="goBack"
+        @login-success="handleLoginSuccess"
+      />
     </main>
 
     <SiteFooter />

@@ -15,17 +15,13 @@ const props = defineProps({
 
 const router = useRouter()
 
-const canOpenRolePages = computed(
-  () => props.isAuthenticated && !props.roles.includes('admin') && !props.roles.includes('author'),
-)
-
 const canOpenEditorPage = computed(
   () =>
-    canOpenRolePages.value && props.roles.some((role) => ['editor', 'main_editor'].includes(role)),
+    props.isAuthenticated && props.roles.some((role) => ['editor', 'main_editor'].includes(role)),
 )
 
 const canOpenReviewerPage = computed(
-  () => canOpenRolePages.value && props.roles.includes('reviewer'),
+  () => props.isAuthenticated && props.roles.includes('reviewer'),
 )
 
 function openHomePage() {

@@ -4,6 +4,7 @@ import { useRouter } from 'vue-router'
 import SiteFooter from '@/components/common/SiteFooter.vue'
 import SiteHat from '@/components/common/SiteHat.vue'
 import MainNavigationBar from '@/components/modules/main_page/MainNavigationBar.vue'
+import { authState } from '@/stores/auth'
 
 const router = useRouter()
 
@@ -15,7 +16,7 @@ function openAuthorization() {
 <template>
   <div class="main-page-body theme-main">
     <SiteHat :is-authenticated="false" @authorization="openAuthorization" />
-    <MainNavigationBar :is-authenticated="true" :roles="['editor']" />
+    <MainNavigationBar :is-authenticated="authState.isAuthenticated" :roles="authState.roles" />
     <router-view />
 
     <SiteFooter />
