@@ -33,11 +33,15 @@ onMounted(async () => {
 function goToCurrentVolume() {
   router.push({ name: 'current-volume' })
 }
+
+function openArchive() {
+  router.push({ name: 'archive' })
+}
 </script>
 
 <template>
   <main class="main-page-central-body">
-    <MainCover @current-volume="goToCurrentVolume" />
+    <MainCover @current-volume="goToCurrentVolume" @archive="openArchive" />
     <div class="main-page-content-container">
       <MainDescription />
       <span class="text-h2"> Текущий выпуск и том </span>

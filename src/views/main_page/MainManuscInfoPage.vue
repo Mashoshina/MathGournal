@@ -189,52 +189,10 @@ watch(
   loadPageData,
   { immediate: true },
 )
-
-const breadcrumbs = computed(() => {
-  let parentItems = []
-
-  try {
-    const value = route.query.crumbs
-    const parsed = JSON.parse(typeof value === 'string' ? value : '[]')
-
-    if (Array.isArray(parsed)) {
-      parentItems = parsed.filter(
-        (item) =>
-          item &&
-          typeof item.label === 'string' &&
-          typeof item.to === 'string' &&
-          item.to.startsWith('/') &&
-          !item.to.startsWith('//'),
-      )
-    }
-  } catch {
-    // Если контекст не передан или URL повреждён — используем путь от главной.
-  }
-
-  if (parentItems.length === 0) {
-    parentItems = [{ label: 'Главная', to: '/home' }]
-  }
-
-  return [...parentItems, { label: manuscript.value?.manusc_title || 'Рукопись', to: null }]
-})
 </script>
 
 <template>
   <main class="main-page-content-container">
-    <nav class="content-block-horizontal breadcrumbs" aria-label="Хлебные крошки">
-      <template v-for="(item, index) in breadcrumbs" :key="`${item.label}-${index}`">
-        <span v-if="index > 0" class="basic-text-bold" aria-hidden="true">&gt;</span>
-
-        <router-link v-if="item.to" :to="item.to" class="hyperlinks">
-          {{ item.label }}
-        </router-link>
-
-        <span v-else class="basic-text" aria-current="page">
-          {{ item.label }}
-        </span>
-      </template>
-    </nav>
-
     <button type="button" class="text-button back-button" @click="goBack">
       <VueFeather type="arrow-left" size="18" aria-hidden="true" />
       <span class="basic-text-bold">Назад</span>

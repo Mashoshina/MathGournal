@@ -19,6 +19,8 @@ import MainLayout from '@/layouts/main_page/MainLayout.vue'
 import HomePage from '@/views/main_page/HomePage.vue'
 import CurentVolumePage from '@/views/main_page/CurentVolumePage.vue'
 import MainManuscInfoPage from '@/views/main_page/MainManuscInfoPage.vue'
+import ArchivePage from '@/views/main_page/ArchivePage.vue'
+import VolumePage from '@/views/main_page/VolumePage.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -71,6 +73,19 @@ const router = createRouter({
           path: '/:manuscriptTitle',
           name: 'manuscript-info',
           component: MainManuscInfoPage,
+        },
+        {
+          path: 'archive',
+          name: 'archive',
+          component: ArchivePage,
+          meta: {
+            breadcrumb: { label: 'Архив', to: '/archive' },
+          },
+        },
+        {
+          path: 'archive/:releaseId/:volumeId',
+          name: 'archive-volume',
+          component: VolumePage,
         },
       ],
     },

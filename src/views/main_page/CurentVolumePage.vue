@@ -1,11 +1,8 @@
 <script setup>
 import { onMounted, ref } from 'vue'
-import { useRouter } from 'vue-router'
 
 import { getLastRealese, getLastVolumes } from '@/api/gournalApi'
 import VolumeRealese from '@/components/modules/main_page/VolumeRealese.vue'
-
-const router = useRouter()
 
 const release = ref(null)
 const volume = ref(null)
@@ -16,10 +13,6 @@ const loadError = ref('')
 // когда оно будет подключено к приложению.
 const isAuthenticated = ref(false)
 const currentUserId = ref('')
-
-function goHome() {
-  router.push('/home')
-}
 
 onMounted(async () => {
   try {
@@ -37,16 +30,6 @@ onMounted(async () => {
 
 <template>
   <main class="main-page-content-container">
-    <nav class="content-block-horizontal breadcrumbs" aria-label="Хлебные крошки">
-      <button type="button" class="text-button" @click="goHome">
-        <span class="basic-text-bold">Главная страница</span>
-      </button>
-
-      <span class="basic-text-bold" aria-hidden="true">&gt;</span>
-
-      <span class="basic-text-bold" aria-current="page">Текущий выпуск</span>
-    </nav>
-
     <span class="text-h2">Текущие выпуск и том</span>
 
     <span v-if="isLoading" class="basic-text">Загрузка текущего выпуска...</span>
