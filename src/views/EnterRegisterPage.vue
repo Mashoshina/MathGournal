@@ -26,13 +26,19 @@ function navigateToForm(mode) {
 }
 
 function goBack() {
+  // Кнопка «Назад» на форме входа всегда возвращает на домашнюю страницу.
+  if (formMode.value === 'enter') {
+    router.replace({ name: 'home' })
+    return
+  }
+
+  // Между формами регистрации и восстановления пароля сохраняем возврат.
   const previousPath = router.options.history.state.back
   const authPaths = ['/enter', '/registration', '/password-recovery']
 
   if (authPaths.includes(previousPath)) {
     router.back()
   } else {
-    // Например, пользователь открыл /registration напрямую.
     router.replace({ name: 'auth-enter' })
   }
 }

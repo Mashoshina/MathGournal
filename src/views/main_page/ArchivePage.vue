@@ -1,7 +1,6 @@
 <script setup>
 import { onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
-import VueFeather from 'vue-feather'
 
 import { getRealeses, getVolumes } from '@/api/gournalApi'
 
@@ -10,10 +9,6 @@ const router = useRouter()
 const archiveYears = ref([])
 const isLoading = ref(true)
 const loadError = ref('')
-
-function goBack() {
-  router.back()
-}
 
 function openVolume(release, volume) {
   router.push({
@@ -75,11 +70,6 @@ onMounted(async () => {
 
 <template>
   <main class="main-page-content-container">
-    <button type="button" class="text-button" @click="goBack">
-      <VueFeather type="arrow-left" size="18" aria-hidden="true" />
-      <span class="basic-text-bold">Назад</span>
-    </button>
-
     <span class="text-h2">Архив</span>
 
     <span v-if="isLoading" class="basic-text">Загрузка архива...</span>
