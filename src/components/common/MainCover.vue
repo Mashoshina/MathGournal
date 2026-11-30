@@ -13,14 +13,14 @@
 
 const emit = defineEmits([
   'about', // О нас
-  'current-issue', // Текущий выпуск
+  'current-volume', // Текущий выпуск
   'archive', // Архив
   'submit-manuscript', // Отправить рукопись
 ])
 
 // Функции для обработки кликов по кнопкам навигации
 const openAbout = () => emit('about')
-const openCurrentIssue = () => emit('current-issue')
+const openCurrentVolume = () => emit('current-volume')
 const openArchive = () => emit('archive')
 const openSubmitManuscript = () => emit('submit-manuscript')
 </script>
@@ -58,7 +58,7 @@ const openSubmitManuscript = () => emit('submit-manuscript')
         <span class="basic-text-bold">О нас</span>
       </button>
 
-      <button type="button" class="text-button" @click="openCurrentIssue">
+      <button type="button" class="text-button" @click="openCurrentVolume">
         <span class="basic-text-bold">Текущий выпуск</span>
       </button>
 

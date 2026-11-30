@@ -128,7 +128,7 @@
       </div>
       <!-- Логотип -->
       <div class="footer-logo">
-        <img src="@/assets/footer_logo.png" alt="Footer logo" />
+        <img src="../assets/footer-logo.png" alt="Footer logo" />
       </div>
     </div>
   </footer>

@@ -1,5 +1,6 @@
 <script setup>
 import { onMounted, ref } from 'vue'
+import { useRouter } from 'vue-router'
 
 import MainCover from '@/components/common/MainCover.vue'
 import MainDescription from '@/components/modules/main_page/MainDescription.vue'
@@ -10,6 +11,7 @@ const release = ref(null)
 const volume = ref(null)
 const isLoading = ref(true)
 const loadError = ref('')
+const router = useRouter()
 
 // Пока авторизация ещё не подключена к странице.
 const isAuthenticated = ref(false)
@@ -27,11 +29,15 @@ onMounted(async () => {
     isLoading.value = false
   }
 })
+
+function goToCurrentVolume() {
+  router.push({ name: 'current-volume' })
+}
 </script>
 
 <template>
   <main class="main-page-central-body">
-    <MainCover />
+    <MainCover @current-volume="goToCurrentVolume" />
     <div class="main-page-content-container">
       <MainDescription />
       <span class="text-h2"> Текущий выпуск и том </span>

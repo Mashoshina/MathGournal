@@ -80,7 +80,7 @@ const releaseChapters = computed(() => {
   <div v-if="currentRelease && currentVolume">
     <!-- ВЫПУСК -->
     <div class="release-header">
-      <img src="/Обложка.jpg" class="release-cover" />
+      <img src="../assets/footer-logo.png" class="release-cover" />
 
       <div class="text-blocks">
         <div class="title Lora-family large">Текущий выпуск №{{ currentRelease.relNum }}</div>
