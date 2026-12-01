@@ -41,11 +41,24 @@ function openArchive() {
 function openAbout() {
   router.push({ name: 'about-us' })
 }
+
+function openManuscriptSubmission() {
+  const user = JSON.parse(localStorage.getItem('authenticatedUser') || 'null')
+
+  router.push({
+    name: user?.id ? 'add-manuscript' : 'auth-enter',
+  })
+}
 </script>
 
 <template>
   <main class="main-page-central-body">
-    <MainCover @current-volume="goToCurrentVolume" @archive="openArchive" @about="openAbout" />
+    <MainCover
+      @current-volume="goToCurrentVolume"
+      @archive="openArchive"
+      @about="openAbout"
+      @submit-manuscript="openManuscriptSubmission"
+    />
     <div class="main-page-content-container">
       <MainDescription />
       <span class="text-h2"> Текущий выпуск и том </span>

@@ -46,6 +46,18 @@ function goBack() {
 function openAuthorization() {
   router.push('/enter')
 }
+
+function handleLoginSuccess(user) {
+  localStorage.setItem(
+    'authenticatedUser',
+    JSON.stringify({
+      id: user.id,
+      username: user.username,
+      roles: user.roles ?? [],
+    }),
+  )
+  router.replace({ name: 'home' })
+}
 </script>
 
 <template>

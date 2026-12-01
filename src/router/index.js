@@ -19,6 +19,8 @@ import AboutManuscsSentPage from '@/views/main_page/about_gournal/AboutManuscsSe
 import AboutContactsPage from '@/views/main_page/about_gournal/AboutContactsPage.vue'
 import AboutOtherPage from '@/views/main_page/about_gournal/AboutOtherPage.vue'
 
+import AddManuscPage from '@/views/main_page/AddManuscPage.vue'
+
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
@@ -108,6 +110,11 @@ const router = createRouter({
           path: 'about-other',
           name: 'about-other',
           component: AboutOtherPage,
+        },
+        {
+          path: 'add-manuscript',
+          name: 'add-manuscript',
+          component: AddManuscPage,
         },
       ],
     },

@@ -10,6 +10,10 @@ export const getReviews = () => api.get('/reviews')
 export const getVolumes = () => api.get('/volumes')
 export const getRealeses = () => api.get('/realeses')
 
+const uploadApi = axios.create({
+  baseURL: import.meta.env.VITE_UPLOAD_API_URL || 'http://localhost:3002',
+})
+
 /*Фнкция проверки корректности даты в формате YYYY-MM-DD.*/
 function isValidDate(date) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return false
@@ -117,3 +121,15 @@ export const getManuscriptsInVolume = async (volumeOrId) => {
 export const getManuscriptById = (id) => api.get(`/manuscripts/${encodeURIComponent(id)}`)
 
 export const updateUser = (id, changes) => api.patch(`/users/${encodeURIComponent(id)}`, changes)
+
+/* Создание и добавление новой рукописи в базу данных. */
+export const createManuscript = (manuscript) => api.post('/manuscripts', manuscript)
+
+export const uploadManuscriptFile = async (file, directory) => {
+  const body = new FormData()
+  body.append('file', file)
+  body.append('directory', directory)
+
+  const { data } = await uploadApi.post('/uploads/manuscripts', body)
+  return data
+}
