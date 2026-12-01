@@ -1,6 +1,7 @@
 <script setup>
 import { onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
+import { authState } from '@/stores/auth'
 
 import MainCover from '@/components/common/MainCover.vue'
 import MainDescription from '@/components/modules/main_page/MainDescription.vue'
@@ -43,10 +44,8 @@ function openAbout() {
 }
 
 function openManuscriptSubmission() {
-  const user = JSON.parse(localStorage.getItem('authenticatedUser') || 'null')
-
   router.push({
-    name: user?.id ? 'add-manuscript' : 'auth-enter',
+    name: authState.isAuthenticated ? 'add-manuscript' : 'auth-enter',
   })
 }
 </script>

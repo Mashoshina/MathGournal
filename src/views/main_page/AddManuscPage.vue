@@ -80,18 +80,16 @@ function addAllowedFiles(event, target, allowedExtensions) {
     (file) => !allowedExtensions.includes(fileExtension(file)),
   )
 
-  if (invalidFiles.length) {
-    submitError.value = `Недопустимый формат файла: ${invalidFiles.map((file) => file.name).join(', ')}`
-  } else {
-    submitError.value = ''
-  }
+  submitError.value = invalidFiles.length
+    ? `Недопустимый формат файла: ${invalidFiles.map((file) => file.name).join(', ')}`
+    : ''
 
-  target.value = [...target.value, ...validFiles]
+  target.push(...validFiles)
   event.target.value = ''
 }
 
 function removeFile(files, index) {
-  files.value.splice(index, 1)
+  files.splice(index, 1)
 }
 
 function toggleCoauthor(userId) {
@@ -272,21 +270,21 @@ onMounted(async () => {
 
 <template>
   <main class="main-page-content-container">
-    <h1 class="text-h2">Отправить рукопись</h1>
+    <span class="text-h2">Отправить рукопись</span>
 
-    <p class="basic-text" :class="{ 'required-note-invalid': requiredNoteIsInvalid }">
+    <span class="basic-text" :class="{ 'required-note-invalid': requiredNoteIsInvalid }">
       *—обязательные поля
-    </p>
+    </span>
 
-    <p v-if="isLoading" class="basic-text">Загрузка формы...</p>
+    <span v-if="isLoading" class="basic-text">Загрузка формы...</span>
 
-    <p v-else-if="loadError" class="basic-text" role="alert">
+    <span v-else-if="loadError" class="basic-text" role="alert">
       {{ loadError }}
-    </p>
+    </span>
 
     <form v-else class="content-block-vertical" @submit.prevent="submitManuscript">
       <section id="first-invalid-field" class="content-block-vertical">
-        <h2 class="text-h2">Контрольный список подготовки статьи к отправке *</h2>
+        <span class="text-h2">Контрольный список подготовки статьи к отправке *</span>
 
         <ul class="basic-text checklist-list">
           <li v-for="(item, index) in checklistItems" :key="item">
@@ -361,14 +359,14 @@ onMounted(async () => {
       </section>
 
       <section class="content-block-vertical">
-        <h2 class="text-h2">Добавить соавтора(ов)</h2>
+        <span class="text-h2">Добавить соавтора(ов)</span>
 
-        <div class="scroll-container coauthors-container">
+        <div class="scroll-container">
           <button
             v-for="user in coauthors"
             :key="user.id"
             type="button"
-            class="interactive-card coauthor-card"
+            class="interactive-card"
             :class="{ 'coauthor-selected': selectedCoauthorIds.has(user.id) }"
             :aria-pressed="selectedCoauthorIds.has(user.id)"
             @click="toggleCoauthor(user.id)"
@@ -382,12 +380,12 @@ onMounted(async () => {
       </section>
 
       <section class="content-block-vertical">
-        <h2 class="text-h2">Файл(ы) рукописи *</h2>
+        <span class="text-h2">Файл(ы) рукописи *</span>
 
         <div
           v-for="(file, index) in manuscriptFiles"
           :key="`${file.name}-${index}`"
-          class="content-block-horizontal file-row"
+          class="content-block-horizontal"
         >
           <span class="basic-text">{{ file.name }}</span>
           <button
@@ -414,12 +412,12 @@ onMounted(async () => {
       </section>
 
       <section class="content-block-vertical">
-        <h2 class="text-h2">Файл(ы) сопроводительного письма</h2>
+        <span class="text-h2">Файл(ы) сопроводительного письма</span>
 
         <div
           v-for="(file, index) in coverLetterFiles"
           :key="`${file.name}-${index}`"
-          class="content-block-horizontal file-row"
+          class="content-block-horizontal"
         >
           <span class="basic-text">{{ file.name }}</span>
           <button
@@ -444,9 +442,9 @@ onMounted(async () => {
       </section>
 
       <section class="content-block-vertical">
-        <h2 class="text-h2">Обложка рукописи</h2>
+        <span class="text-h2">Обложка рукописи</span>
 
-        <div v-if="coverFile" class="content-block-horizontal file-row">
+        <div v-if="coverFile" class="content-block-horizontal">
           <span class="basic-text">{{ coverFile.name }}</span>
           <button
             type="button"
@@ -482,11 +480,11 @@ onMounted(async () => {
 
       <section class="content-block-vertical">
         <label for="manuscript-literature" class="text-h2">Литература</label>
-        <p class="basic-text">
+        <span class="basic-text">
           Введите отформатированный список ссылок на работы, использованные при подготовке данного
           материала. Пожалуйста, отделяйте ссылки одну от другой с помощью пустой строки (кнопка
           Enter).
-        </p>
+        </span>
         <textarea
           id="manuscript-literature"
           v-model="form.literature"
@@ -497,10 +495,10 @@ onMounted(async () => {
 
       <section class="content-block-vertical">
         <label for="manuscript-gratitude" class="text-h2">Благодарности и поддержка</label>
-        <p class="basic-text">
+        <span class="basic-text">
           Укажите агентства (лицо, организацию или службу), которые внесли свой вклад в содержание,
           обеспечили финансирование или поддержку работы. Разделяйте их точками с запятой.
-        </p>
+        </span>
         <input id="manuscript-gratitude" v-model="form.gratitude" class="enter-box" type="text" />
       </section>
 
@@ -534,31 +532,6 @@ onMounted(async () => {
   min-height: 140px;
   box-sizing: border-box;
   resize: vertical;
-}
-
-.coauthors-container {
-  display: flex;
-  gap: 12px;
-  overflow-x: auto;
-  max-width: 100%;
-}
-
-.coauthor-card {
-  display: flex;
-  flex: 0 0 240px;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 8px;
-  cursor: pointer;
-}
-
-.coauthor-selected {
-  outline: 2px solid var(--purple-main);
-}
-
-.file-row {
-  align-items: center;
-  justify-content: space-between;
 }
 
 .file-picker {

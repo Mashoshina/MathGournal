@@ -127,8 +127,8 @@ export const createManuscript = (manuscript) => api.post('/manuscripts', manuscr
 
 export const uploadManuscriptFile = async (file, directory) => {
   const body = new FormData()
+  body.append('kind', directory.includes('/media/') ? 'cover' : 'manuscript')
   body.append('file', file)
-  body.append('directory', directory)
 
   const { data } = await uploadApi.post('/uploads/manuscripts', body)
   return data

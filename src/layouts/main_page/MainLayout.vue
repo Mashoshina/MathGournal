@@ -15,7 +15,7 @@ function openAuthorization() {
 
 <template>
   <div class="main-page-body theme-main">
-    <SiteHat :is-authenticated="false" @authorization="openAuthorization" />
+    <SiteHat :is-authenticated="authState.isAuthenticated" @authorization="openAuthorization" />
     <MainNavigationBar :is-authenticated="authState.isAuthenticated" :roles="authState.roles" />
     <router-view />
 

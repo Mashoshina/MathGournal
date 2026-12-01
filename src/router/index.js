@@ -3,6 +3,7 @@
 и защищает маршруты от неавторизованного доступа. */
 
 import { createRouter, createWebHistory } from 'vue-router'
+import { authState } from '@/stores/auth'
 
 /*---------------Новые файлы----------------*/
 import EnterRegisterPage from '@/views/EnterRegisterPage.vue'
@@ -115,6 +116,7 @@ const router = createRouter({
           path: 'add-manuscript',
           name: 'add-manuscript',
           component: AddManuscPage,
+          meta: { requiresAuth: true },
         },
       ],
     },
@@ -123,6 +125,14 @@ const router = createRouter({
 })
 
 export default router
+
+router.beforeEach((to) => {
+  if (to.meta.requiresAuth && !authState.isAuthenticated) {
+    return { name: 'auth-enter', query: { redirect: to.fullPath } }
+  }
+
+  return true
+})
 
 /*const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),

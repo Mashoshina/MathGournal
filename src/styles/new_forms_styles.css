@@ -241,7 +241,7 @@
   border-radius: var(--scroll-radius);
   width: 100%;
   height: fit-content;
-  max-height: var(--scroll-max-height);
+  max-height: 600px;
   overflow-y: auto; /* независимый вертикальный скролл */
   overflow-x: hidden;
   overscroll-behavior: contain;
@@ -329,7 +329,7 @@
   display: block;
   width: 100%;
   max-width: 100%;
-  height: var(--enter-box-height);
+  height: 48px;
   box-sizing: border-box;
   padding: 8px 12px;
   font-family: 'Roboto', sans-serif;

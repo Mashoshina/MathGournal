@@ -1,6 +1,7 @@
 <script setup>
 import { computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
+import { setAuthenticatedUser } from '@/stores/auth'
 
 import SiteFooter from '@/components/common/SiteFooter.vue'
 import SiteHat from '@/components/common/SiteHat.vue'
@@ -47,16 +48,9 @@ function openAuthorization() {
   router.push('/enter')
 }
 
-function handleLoginSuccess(user) {
-  localStorage.setItem(
-    'authenticatedUser',
-    JSON.stringify({
-      id: user.id,
-      username: user.username,
-      roles: user.roles ?? [],
-    }),
-  )
-  router.replace({ name: 'home' })
+async function handleLoginSuccess(user) {
+  setAuthenticatedUser(user)
+  await router.replace({ name: 'home' })
 }
 </script>
 

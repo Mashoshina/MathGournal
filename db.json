@@ -624,6 +624,99 @@
           "date": "2024-01-15"
         }
       ]
+    },
+    {
+      "id": "man-2026-425428-cwuflh",
+      "manusc_state": "in_work",
+      "manusc_date_sent": "2026-12-01",
+      "manusc_date_solution": "",
+      "manusc_authors_id": [
+        "usr-0002-qw8e",
+        "usr-0003-rt5y"
+      ],
+      "manusc_version": 1,
+      "manusc_title": "Тестовая рукопись №1",
+      "manusc_section": "it",
+      "manusc_annotation": "Добавлена 01.12.2026",
+      "manusc_key_words": [
+        "ключевое слово №1",
+        "ключевое слово №2",
+        "№3"
+      ],
+      "manusc_files": [
+        "../public/manuscripts/3911c645-d777-45b7-b5fe-534312cb2b23.tex"
+      ],
+      "manusc_cover_letters": [],
+      "manusc_cover": "../public/manuscripts/media/default_cover.png",
+      "manusc_literature": [],
+      "manusc_gratitude": [],
+      "manusc_note": "",
+      "reviewers_invited": [],
+      "reviewers_accept": [],
+      "reviewers_declined": [],
+      "editors": [
+        "usr-0001-mj3k"
+      ],
+      "events": [
+        {
+          "version": 1,
+          "event": "Рукопись подана",
+          "user": "admin",
+          "date": "2026-12-01"
+        },
+        {
+          "version": 1,
+          "event": "Главный редактор назначен",
+          "user": "admin",
+          "date": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "id": "man-2026-605047-rtwwes",
+      "manusc_state": "in_work",
+      "manusc_date_sent": "2026-12-01",
+      "manusc_date_solution": "",
+      "manusc_authors_id": [
+        "usr-0002-qw8e"
+      ],
+      "manusc_version": 1,
+      "manusc_title": "Тестовая рукопись №2",
+      "manusc_section": "dyn_multi_media",
+      "manusc_annotation": "Аннотация к тестовой рукописи 2\nДобавлена 01.12.2026",
+      "manusc_key_words": [
+        "ключевое слово №1",
+        "ключевое слово №2",
+        "№3"
+      ],
+      "manusc_files": [
+        "../public/manuscripts/9f8d37e9-e665-4597-82ec-b6e5b1e664c8.tex"
+      ],
+      "manusc_cover_letters": [],
+      "manusc_cover": "../public/manuscripts/media/default_cover.png",
+      "manusc_literature": [],
+      "manusc_gratitude": [],
+      "manusc_note": "",
+      "reviewers_invited": [],
+      "reviewers_accept": [],
+      "reviewers_declined": [],
+      "editors": [
+        "usr-0001-mj3k"
+      ],
+      "events": [
+        {
+          "version": 1,
+          "event": "Рукопись подана",
+          "user": "admin",
+          "date": "2026-12-01"
+        },
+        {
+          "version": 1,
+          "event": "Главный редактор назначен",
+          "user": "admin",
+          "date": "2026-12-01"
+        }
+      ]
     }
   ],
   "realeses": [
