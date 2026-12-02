@@ -779,10 +779,12 @@
       "phone": "+74957654321",
       "orcid": "0000-0001-5109-3700",
       "country": "Россия",
-      "signature": "",
+      "signature": "Орлов Д. С.",
       "biography": "Редактор, работает над AdS/CFT и энтропией запутанности.",
       "notifs": [],
-      "saved_manuscs": []
+      "saved_manuscs": [
+        "man-2024-009-dm"
+      ]
     },
     {
       "id": "usr-0003-rt5y",

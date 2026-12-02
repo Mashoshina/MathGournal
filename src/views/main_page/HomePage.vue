@@ -1,5 +1,5 @@
 <script setup>
-import { onMounted, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { authState } from '@/stores/auth'
 
@@ -15,8 +15,8 @@ const loadError = ref('')
 const router = useRouter()
 
 // Пока авторизация ещё не подключена к странице.
-const isAuthenticated = ref(false)
-const currentUserId = ref('')
+const isAuthenticated = computed(() => authState.isAuthenticated)
+const currentUserId = computed(() => authState.user?.id || '')
 
 onMounted(async () => {
   try {
