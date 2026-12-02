@@ -10,6 +10,7 @@ export const getReviews = () => api.get('/reviews')
 export const getVolumes = () => api.get('/volumes')
 export const getRealeses = () => api.get('/realeses')
 
+/* Подключение к API загрузки файлов. Использует переменную окружения VITE_UPLOAD_API_URL, если она определена, иначе использует локальный адрес. */
 const uploadApi = axios.create({
   baseURL: import.meta.env.VITE_UPLOAD_API_URL || 'http://localhost:3002',
 })
@@ -117,14 +118,39 @@ export const getManuscriptsInVolume = async (volumeOrId) => {
   return volumeManuscripts
 }
 
-/* Функция получения рукописи по идентификатору. */
-export const getManuscriptById = (id) => api.get(`/manuscripts/${encodeURIComponent(id)}`)
-
-export const updateUser = (id, changes) => api.patch(`/users/${encodeURIComponent(id)}`, changes)
-
 /* Создание и добавление новой рукописи в базу данных. */
 export const createManuscript = (manuscript) => api.post('/manuscripts', manuscript)
 
+/* Функция получения рукописи по идентификатору. */
+export const getManuscriptById = (id) => api.get(`/manuscripts/${encodeURIComponent(id)}`)
+
+/* Обновление информации о рукописи по идентификатору. */
+export const updateManuscript = (id, changes) =>
+  api.patch(`/manuscripts/${encodeURIComponent(id)}`, changes)
+
+/* Удаление рукописи по идентификатору. */
+export const deleteManuscript = (id) => api.delete(`/manuscripts/${encodeURIComponent(id)}`)
+
+/* Создание и добавление нового отзыва в базу данных. */
+export const createReview = (review) => api.post('/reviews', review)
+
+/* Обновление информации о отзыве по идентификатору. */
+export const updateReview = (id, changes) =>
+  api.patch(`/reviews/${encodeURIComponent(id)}`, changes)
+
+/* Удаление отзыва по идентификатору. */
+export const deleteReview = (id) => api.delete(`/reviews/${encodeURIComponent(id)}`)
+
+/* Получение информации о пользователе по идентификатору. */
+export const getUserById = (id) => api.get(`/users/${encodeURIComponent(id)}`)
+
+/* Удаление пользователя по идентификатору. */
+export const deleteUser = (id) => api.delete(`/users/${encodeURIComponent(id)}`)
+
+/* Обновление информации о пользователе по идентификатору. */
+export const updateUser = (id, changes) => api.patch(`/users/${encodeURIComponent(id)}`, changes)
+
+/* Загрузка файла рукописи. */
 export const uploadManuscriptFile = async (file, directory) => {
   const body = new FormData()
   body.append('kind', directory.includes('/media/') ? 'cover' : 'manuscript')

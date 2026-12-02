@@ -11,11 +11,19 @@ const router = useRouter()
 function openAuthorization() {
   router.push({ name: 'auth-enter' })
 }
+
+function openProfile() {
+  router.push({ name: 'user-profile' })
+}
 </script>
 
 <template>
   <div class="main-page-body theme-main">
-    <SiteHat :is-authenticated="authState.isAuthenticated" @authorization="openAuthorization" />
+    <SiteHat
+      :is-authenticated="authState.isAuthenticated"
+      @authorization="openAuthorization"
+      @profile="openProfile"
+    />
     <MainNavigationBar :is-authenticated="authState.isAuthenticated" :roles="authState.roles" />
     <router-view />
 

@@ -503,7 +503,7 @@
 .interactive-card.selected,
 .interactive-card.is-selected,
 .interactive-card[aria-pressed='true'] {
-  border-color: var(--form-theme);
+  border: 4px solid var(--form-theme);
 }
 
 /* Явные тематические модификаторы выбранной карточки */

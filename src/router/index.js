@@ -22,6 +22,8 @@ import AboutOtherPage from '@/views/main_page/about_gournal/AboutOtherPage.vue'
 
 import AddManuscPage from '@/views/main_page/AddManuscPage.vue'
 
+import UserProfilePage from '@/views/profile_page/UserProfilePage.vue'
+
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
@@ -116,6 +118,12 @@ const router = createRouter({
           path: 'add-manuscript',
           name: 'add-manuscript',
           component: AddManuscPage,
+          meta: { requiresAuth: true },
+        },
+        {
+          path: 'profile',
+          name: 'user-profile',
+          component: UserProfilePage,
           meta: { requiresAuth: true },
         },
       ],
