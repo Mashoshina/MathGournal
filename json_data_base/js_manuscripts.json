@@ -623,5 +623,58 @@
         "date": "2024-01-15"
       }
     ]
+  },
+  {
+    "id": "man-2026-860296-nznpfu",
+    "manusc_state": "in_work",
+    "manusc_date_sent": "2026-12-02",
+    "manusc_date_solution": "",
+    "manusc_authors_id": [
+      "usr-0002-qw8e",
+      "usr-0003-rt5y"
+    ],
+    "manusc_version": 2,
+    "manusc_title": "Тестовая рукопись №1 изменено",
+    "manusc_section": "dyn_multi_media",
+    "manusc_annotation": "вепарпарлроро",
+    "manusc_key_words": [
+      "ключевое слово №1",
+      "ключевое слово №2",
+      "№3"
+    ],
+    "manusc_files": [
+      "../public/manuscripts/53d9e9a6-381c-4955-a6b3-e877495c4217.docx"
+    ],
+    "manusc_cover_letters": [],
+    "manusc_cover": "../public/manuscripts/media/default_cover.png",
+    "manusc_literature": [],
+    "manusc_gratitude": [],
+    "manusc_note": "",
+    "reviewers_invited": [],
+    "reviewers_accept": [],
+    "reviewers_declined": [],
+    "editors": [
+      "usr-0001-mj3k"
+    ],
+    "events": [
+      {
+        "version": 1,
+        "event": "Рукопись подана",
+        "user": "admin",
+        "date": "2026-12-02"
+      },
+      {
+        "version": 1,
+        "event": "Главный редактор назначен",
+        "user": "admin",
+        "date": "2026-12-02"
+      },
+      {
+        "version": 2,
+        "event": "Были внесены изменения в сведения рукописи",
+        "user": "usr-0002-qw8e",
+        "date": "2026-12-02"
+      }
+    ]
   }
 ]

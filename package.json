@@ -4,7 +4,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "mock": "node build-db.js && json-server db.json --port 3001",
+    "mock": "node build-db.js && run-p mock:api mock:persist",
+    "mock:api": "json-server db.json --port 3001",
+    "mock:persist": "node persist-db.js",
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",

@@ -1,7 +1,8 @@
 <script setup>
 import { computed, onMounted, ref, watch } from 'vue'
-import { getManuscriptById, getUsers, getUserById, updateUser } from '@/api/gournalApi'
 import { useRoute } from 'vue-router'
+
+import { getManuscriptById, getUsers, updateUser } from '@/api/gournalApi'
 
 const props = defineProps({
   manuscriptId: {
@@ -21,13 +22,25 @@ const props = defineProps({
 const manuscript = ref(null)
 const authors = ref([])
 const currentUser = ref(null)
-const loadError = ref(false)
+const loadError = ref('')
 const actionError = ref('')
 const isUpdatingSaved = ref(false)
 const route = useRoute()
 
+const canManageSaved = computed(
+  () =>
+    Boolean(props.currentUserId) && String(currentUser.value?.id) === String(props.currentUserId),
+)
+
+const isSaved = computed(() =>
+  (currentUser.value?.saved_manuscs || []).some((id) => String(id) === String(props.manuscriptId)),
+)
+
+const showSaveButton = computed(() => canManageSaved.value && !isSaved.value)
+const showRemoveButton = computed(() => canManageSaved.value && isSaved.value)
+
 async function loadManuscript() {
-  loadError.value = false
+  loadError.value = ''
   actionError.value = ''
 
   try {
@@ -37,68 +50,32 @@ async function loadManuscript() {
     ])
 
     manuscript.value = manuscriptData
-    authors.value = users.filter((user) => manuscriptData.manusc_authors_id?.includes(user.id))
+    authors.value = users.filter((user) =>
+      manuscriptData.manusc_authors_id?.some((id) => String(id) === String(user.id)),
+    )
 
-    if (props.isAuthenticated && props.currentUserId) {
-      const { data: user } = await getUserById(props.currentUserId)
-      currentUser.value = user
-    } else {
-      currentUser.value = null
-    }
-  } catch {
-    manuscript.value = null
-    currentUser.value = null
-    loadError.value = true
+    currentUser.value =
+      users.find((user) => String(user.id) === String(props.currentUserId)) || null
+  } catch (error) {
+    loadError.value =
+      error.response?.data?.message || error.message || 'Не удалось загрузить рукопись.'
   }
 }
 
-const coverUrl = computed(() =>
-  manuscript.value?.manusc_cover ? `/${manuscript.value.manusc_cover}` : '',
-)
-
-const downloadUrl = computed(() =>
-  manuscript.value?.manusc_files?.[0] ? `/${manuscript.value.manusc_files[0]}` : '',
-)
-
-const isSaved = computed(() =>
-  Boolean(currentUser.value?.saved_manuscs?.includes(props.manuscriptId)),
-)
-
-const showSaveButton = computed(
-  () => props.isAuthenticated && Boolean(props.currentUserId) && !isSaved.value,
-)
-
-const showRemoveButton = computed(
-  () => props.isAuthenticated && Boolean(props.currentUserId) && isSaved.value,
-)
-
-onMounted(loadManuscript)
-
-watch(() => props.manuscriptId, loadManuscript)
-
-const parentBreadcrumbs = computed(() =>
-  route.matched.flatMap((record) => {
-    const breadcrumb = record.meta.breadcrumb
-    if (!breadcrumb) return []
-
-    const items = typeof breadcrumb === 'function' ? breadcrumb(route) : [breadcrumb]
-    return Array.isArray(items) ? items : [items]
-  }),
-)
-
 async function toggleSaved() {
-  if (!currentUser.value || isUpdatingSaved.value) return
+  if (!canManageSaved.value || isUpdatingSaved.value) return
 
   isUpdatingSaved.value = true
   actionError.value = ''
 
   try {
-    const savedIds = new Set(currentUser.value.saved_manuscs || [])
+    const savedIds = new Set((currentUser.value.saved_manuscs || []).map(String))
+    const manuscriptId = String(props.manuscriptId)
 
-    if (savedIds.has(props.manuscriptId)) {
-      savedIds.delete(props.manuscriptId)
+    if (savedIds.has(manuscriptId)) {
+      savedIds.delete(manuscriptId)
     } else {
-      savedIds.add(props.manuscriptId)
+      savedIds.add(manuscriptId)
     }
 
     const { data } = await updateUser(props.currentUserId, {
@@ -113,6 +90,28 @@ async function toggleSaved() {
     isUpdatingSaved.value = false
   }
 }
+
+const coverUrl = computed(() =>
+  manuscript.value?.manusc_cover ? `/${manuscript.value.manusc_cover}` : '',
+)
+
+const downloadUrl = computed(() =>
+  manuscript.value?.manusc_files?.[0] ? `/${manuscript.value.manusc_files[0]}` : '',
+)
+
+onMounted(loadManuscript)
+
+watch(() => [props.manuscriptId, props.currentUserId], loadManuscript)
+
+const parentBreadcrumbs = computed(() =>
+  route.matched.flatMap((record) => {
+    const breadcrumb = record.meta.breadcrumb
+    if (!breadcrumb) return []
+
+    const items = typeof breadcrumb === 'function' ? breadcrumb(route) : [breadcrumb]
+    return Array.isArray(items) ? items : [items]
+  }),
+)
 </script>
 
 <template>
