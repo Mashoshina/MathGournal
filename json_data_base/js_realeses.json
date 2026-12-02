@@ -6,7 +6,10 @@
     "rel_year": "2024",
     "rel_date": "2024-07-11",
     "rel_note": "",
-    "vols_id": ["vol-0001-j5lop", "vol-0002-j5ldm"]
+    "vols_id": [
+      "vol-0001-j5lop",
+      "vol-0002-j5ldm"
+    ]
   },
   {
     "id": "rel-0002-4jk6",
@@ -15,6 +18,8 @@
     "rel_year": "2025",
     "rel_date": "2025-09-01",
     "rel_note": "",
-    "vols_id": ["vol-0003-j0kju"]
+    "vols_id": [
+      "vol-0003-j0kju"
+    ]
   }
 ]

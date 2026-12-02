@@ -94,16 +94,16 @@ function addFiles(event, target, allowedExtensions) {
     fileError.value = `Недопустимый формат: ${rejected.map((file) => file.name).join(', ')}`
   }
 
-  target.value.push(...accepted)
+  target.push(...accepted)
   event.target.value = ''
 }
 
 function removeExistingFile(files, index) {
-  files.value.splice(index, 1)
+  files.splice(index, 1)
 }
 
 function removeNewFile(files, index) {
-  files.value.splice(index, 1)
+  files.splice(index, 1)
 }
 
 function selectCover(event) {

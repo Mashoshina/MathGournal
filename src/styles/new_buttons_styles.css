@@ -217,6 +217,12 @@
         5) NAVIGATION-BUTTONS-SMALL
 ---------------------------------------------*/
 .navigation-small {
+  flex-wrap: wrap;
+  align-items: stretch;
+  flex: 1 1 180px;
+  width: auto;
+  min-width: 0;
+  white-space: normal;
   gap: 8px; /* desktop, см. @media */
   padding: 32px 16px; /* desktop, см. @media */
   background: transparent;

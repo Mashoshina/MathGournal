@@ -126,6 +126,11 @@ async function refreshProfile() {
   await loadProfile()
 }
 
+function switchTab(tab) {
+  activeTab.value = tab
+  selectedManuscript.value = null
+}
+
 onMounted(loadProfile)
 </script>
 
@@ -138,34 +143,15 @@ onMounted(loadProfile)
 
     <template v-else-if="currentUser">
       <nav class="content-block-horizontal" aria-label="Разделы профиля">
-        <button
-          class="navigation-small"
-          type="button"
-          @click="
-            activeTab = 'account'
-            selectedManuscript = null
-          "
-        >
+        <button class="navigation-small" type="button" @click="switchTab('account')">
           <span class="basic-text-bold">Сведения об аккаунте</span>
         </button>
-        <button
-          class="navigation-small"
-          type="button"
-          @click="
-            activeTab = 'saved'
-            selectedManuscript = null
-          "
-        >
+
+        <button class="navigation-small" type="button" @click="switchTab('saved')">
           <span class="basic-text-bold">Сохранённые рукописи</span>
         </button>
-        <button
-          class="navigation-small"
-          type="button"
-          @click="
-            activeTab = 'mine'
-            selectedManuscript = null
-          "
-        >
+
+        <button class="navigation-small" type="button" @click="switchTab('mine')">
           <span class="basic-text-bold">Мои рукописи</span>
         </button>
       </nav>
@@ -213,7 +199,7 @@ onMounted(loadProfile)
           v-for="manuscript in ownManuscripts"
           :key="manuscript.id"
           type="button"
-          class="text-button hyperlinks"
+          class="hyperlinks"
           @click="selectManuscript(manuscript)"
         >
           {{ manuscript.manusc_title }}

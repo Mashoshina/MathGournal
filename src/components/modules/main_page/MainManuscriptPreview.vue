@@ -1,6 +1,6 @@
 <script setup>
 import { computed, onMounted, ref, watch } from 'vue'
-import { getManuscriptById, getUsers } from '@/api/gournalApi'
+import { getManuscriptById, getUsers, getUserById, updateUser } from '@/api/gournalApi'
 import { useRoute } from 'vue-router'
 
 const props = defineProps({
@@ -20,11 +20,15 @@ const props = defineProps({
 
 const manuscript = ref(null)
 const authors = ref([])
+const currentUser = ref(null)
 const loadError = ref(false)
+const actionError = ref('')
+const isUpdatingSaved = ref(false)
 const route = useRoute()
 
 async function loadManuscript() {
   loadError.value = false
+  actionError.value = ''
 
   try {
     const [{ data: manuscriptData }, { data: users }] = await Promise.all([
@@ -33,19 +37,20 @@ async function loadManuscript() {
     ])
 
     manuscript.value = manuscriptData
-    authors.value = users.filter((user) => manuscriptData.manusc_authors_id.includes(user.id))
+    authors.value = users.filter((user) => manuscriptData.manusc_authors_id?.includes(user.id))
+
+    if (props.isAuthenticated && props.currentUserId) {
+      const { data: user } = await getUserById(props.currentUserId)
+      currentUser.value = user
+    } else {
+      currentUser.value = null
+    }
   } catch {
     manuscript.value = null
+    currentUser.value = null
     loadError.value = true
   }
 }
-
-const isSaved = computed(
-  () =>
-    manuscript.value &&
-    props.isAuthenticated &&
-    manuscript.value.savedBy?.includes(props.currentUserId),
-)
 
 const coverUrl = computed(() =>
   manuscript.value?.manusc_cover ? `/${manuscript.value.manusc_cover}` : '',
@@ -55,8 +60,17 @@ const downloadUrl = computed(() =>
   manuscript.value?.manusc_files?.[0] ? `/${manuscript.value.manusc_files[0]}` : '',
 )
 
-const showSaveButton = computed(() => props.isAuthenticated && !isSaved.value)
-const showRemoveButton = computed(() => isSaved.value)
+const isSaved = computed(() =>
+  Boolean(currentUser.value?.saved_manuscs?.includes(props.manuscriptId)),
+)
+
+const showSaveButton = computed(
+  () => props.isAuthenticated && Boolean(props.currentUserId) && !isSaved.value,
+)
+
+const showRemoveButton = computed(
+  () => props.isAuthenticated && Boolean(props.currentUserId) && isSaved.value,
+)
 
 onMounted(loadManuscript)
 
@@ -71,6 +85,34 @@ const parentBreadcrumbs = computed(() =>
     return Array.isArray(items) ? items : [items]
   }),
 )
+
+async function toggleSaved() {
+  if (!currentUser.value || isUpdatingSaved.value) return
+
+  isUpdatingSaved.value = true
+  actionError.value = ''
+
+  try {
+    const savedIds = new Set(currentUser.value.saved_manuscs || [])
+
+    if (savedIds.has(props.manuscriptId)) {
+      savedIds.delete(props.manuscriptId)
+    } else {
+      savedIds.add(props.manuscriptId)
+    }
+
+    const { data } = await updateUser(props.currentUserId, {
+      saved_manuscs: [...savedIds],
+    })
+
+    currentUser.value = data
+  } catch (error) {
+    actionError.value =
+      error.response?.data?.message || error.message || 'Не удалось обновить сохранённые рукописи.'
+  } finally {
+    isUpdatingSaved.value = false
+  }
+}
 </script>
 
 <template>
@@ -103,19 +145,27 @@ const parentBreadcrumbs = computed(() =>
           v-if="showSaveButton"
           type="button"
           class="text-button"
-          style="text-decoration: none"
+          :disabled="isUpdatingSaved"
+          @click="toggleSaved"
         >
-          <span class="basic-text-bold">Сохранить рукопись</span>
+          <span class="basic-text-bold">
+            {{ isUpdatingSaved ? 'Сохранение...' : 'Сохранить рукопись' }}
+          </span>
         </button>
 
         <button
           v-if="showRemoveButton"
           type="button"
           class="text-button"
-          style="text-decoration: none"
+          :disabled="isUpdatingSaved"
+          @click="toggleSaved"
         >
-          <span class="basic-text-bold">Убрать из сохранённых</span>
+          <span class="basic-text-bold">
+            {{ isUpdatingSaved ? 'Обновление...' : 'Убрать из сохранённых' }}
+          </span>
         </button>
+
+        <p v-if="actionError" class="basic-text" role="alert">{{ actionError }}</p>
 
         <a
           v-if="downloadUrl"
