@@ -15,7 +15,79 @@ app.use(cors({ origin: 'http://localhost:5173' }))
 const upload = multer({
   storage: multer.memoryStorage(),
   limits: { fileSize: 20 * 1024 * 1024 },
+  defParamCharset: 'utf8',
 })
+
+function sanitizeFilename(originalName) {
+  // Убираем путь, который клиент мог передать вместе с именем файла.
+  const input = String(originalName || '')
+    .normalize('NFC')
+    .replaceAll('\\', '/')
+  const originalFilename = path.posix.basename(input)
+
+  // Сохраняем исходное имя, заменяя символы, небезопасные для имён файлов.
+  const safeFilename = originalFilename
+    .replace(/[<>:"/\\|?*\u0000-\u001f]/g, '_')
+    .replace(/[. ]+$/g, '')
+    .trim()
+
+  if (!safeFilename || safeFilename === '.' || safeFilename === '..') {
+    throw new Error('Не удалось определить имя файла.')
+  }
+
+  return safeFilename
+}
+
+async function saveWithUniqueName(directory, requestedFilename, buffer) {
+  const extension = path.extname(requestedFilename)
+  const requestedStem = path.basename(requestedFilename, extension)
+
+  // Если имя свободно — оставляем его без изменений.
+  try {
+    const handle = await fs.open(path.join(directory, requestedFilename), 'wx')
+    try {
+      await handle.writeFile(buffer)
+    } finally {
+      await handle.close()
+    }
+    return requestedFilename
+  } catch (error) {
+    if (error.code !== 'EEXIST') throw error
+  }
+
+  // При коллизии находим наибольший числовой суффикс:
+  // paper.docx → paper1.docx → paper2.docx.
+  const suffixMatch = requestedStem.match(/^(.*?)(\d+)$/)
+  const baseStem = suffixMatch ? suffixMatch[1] : requestedStem
+  const escapedStem = baseStem.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+  const escapedExtension = extension.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+  const pattern = new RegExp(`^${escapedStem}(\\d*)${escapedExtension}$`, 'i')
+  const names = await fs.readdir(directory)
+
+  let maxSuffix = suffixMatch ? Number(suffixMatch[2]) : 0
+
+  for (const name of names) {
+    const match = name.match(pattern)
+    if (match) maxSuffix = Math.max(maxSuffix, match[1] ? Number(match[1]) : 0)
+  }
+
+  // Эксклюзивное создание защищает от перезаписи при совпавшем имени.
+  for (let suffix = maxSuffix + 1; ; suffix += 1) {
+    const filename = `${baseStem}${suffix}${extension}`
+
+    try {
+      const handle = await fs.open(path.join(directory, filename), 'wx')
+      try {
+        await handle.writeFile(buffer)
+      } finally {
+        await handle.close()
+      }
+      return filename
+    } catch (error) {
+      if (error.code !== 'EEXIST') throw error
+    }
+  }
+}
 
 app.post('/uploads/manuscripts', upload.single('file'), async (req, res) => {
   try {
@@ -36,8 +108,8 @@ app.post('/uploads/manuscripts', upload.single('file'), async (req, res) => {
 
     await fs.mkdir(targetDirectory, { recursive: true })
 
-    const filename = `${crypto.randomUUID()}${extension}`
-    await fs.writeFile(path.join(targetDirectory, filename), req.file.buffer)
+    const requestedFilename = sanitizeFilename(req.file.originalname)
+    const filename = await saveWithUniqueName(targetDirectory, requestedFilename, req.file.buffer)
 
     return res.json({ filename })
   } catch (error) {

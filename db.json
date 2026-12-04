@@ -634,7 +634,7 @@
         "usr-0002-qw8e",
         "usr-0003-rt5y"
       ],
-      "manusc_version": 2,
+      "manusc_version": 8,
       "manusc_title": "Тестовая рукопись №1 изменено",
       "manusc_section": "dyn_multi_media",
       "manusc_annotation": "вепарпарлроро",
@@ -644,7 +644,8 @@
         "№3"
       ],
       "manusc_files": [
-        "../public/manuscripts/53d9e9a6-381c-4955-a6b3-e877495c4217.docx"
+        "../public/manuscripts/Доп_файл_к_тестовой_рукописи.docx",
+        "../public/manuscripts/Тестовая_рукопись_Орлов_Соколова1.docx"
       ],
       "manusc_cover_letters": [],
       "manusc_cover": "../public/manuscripts/media/default_cover.png",
@@ -675,6 +676,42 @@
           "event": "Были внесены изменения в сведения рукописи",
           "user": "usr-0002-qw8e",
           "date": "2026-12-02"
+        },
+        {
+          "version": 3,
+          "event": "Были внесены изменения в сведения рукописи",
+          "user": "usr-0002-qw8e",
+          "date": "2026-12-03"
+        },
+        {
+          "version": 4,
+          "event": "Были внесены изменения в сведения рукописи",
+          "user": "usr-0002-qw8e",
+          "date": "2026-12-03"
+        },
+        {
+          "version": 5,
+          "event": "Были внесены изменения в сведения рукописи",
+          "user": "usr-0002-qw8e",
+          "date": "2026-12-03"
+        },
+        {
+          "version": 6,
+          "event": "Были внесены изменения в сведения рукописи",
+          "user": "usr-0002-qw8e",
+          "date": "2026-12-03"
+        },
+        {
+          "version": 7,
+          "event": "Были внесены изменения в сведения рукописи",
+          "user": "usr-0002-qw8e",
+          "date": "2026-12-03"
+        },
+        {
+          "version": 8,
+          "event": "Были внесены изменения в сведения рукописи",
+          "user": "usr-0002-qw8e",
+          "date": "2026-12-03"
         }
       ]
     }
@@ -783,7 +820,8 @@
       "biography": "Редактор, работает над AdS/CFT и энтропией запутанности.",
       "notifs": [],
       "saved_manuscs": [
-        "man-2024-009-dm"
+        "man-2024-009-dm",
+        "man-2024-002-mt"
       ]
     },
     {

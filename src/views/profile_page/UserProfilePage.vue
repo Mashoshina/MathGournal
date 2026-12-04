@@ -195,15 +195,14 @@ onMounted(loadProfile)
       <section v-else class="content-block-vertical">
         <h2 class="text-h2">Мои рукописи</h2>
 
-        <button
+        <span
           v-for="manuscript in ownManuscripts"
           :key="manuscript.id"
-          type="button"
           class="hyperlinks"
           @click="selectManuscript(manuscript)"
         >
           {{ manuscript.manusc_title }}
-        </button>
+        </span>
 
         <p v-if="ownManuscripts.length === 0" class="basic-text">
           Вы пока не отправляли рукописей.

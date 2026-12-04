@@ -126,7 +126,7 @@ const parentBreadcrumbs = computed(() =>
               crumbs: JSON.stringify(parentBreadcrumbs),
             },
           }"
-          class="hyperlinks main"
+          class="hyperlinks"
         >
           {{ manuscript.manusc_title }}
         </router-link>

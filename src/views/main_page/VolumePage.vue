@@ -1,7 +1,8 @@
 <script setup>
-import { onMounted, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import VueFeather from 'vue-feather'
+import { authState } from '@/stores/auth'
 
 import { getRealeses, getVolumes } from '@/api/gournalApi'
 import VolumeRealese from '@/components/modules/main_page/VolumeRealese.vue'
@@ -14,8 +15,8 @@ const volume = ref(null)
 const isLoading = ref(true)
 const loadError = ref('')
 
-const isAuthenticated = ref(false)
-const currentUserId = ref('')
+const isAuthenticated = computed(() => authState.isAuthenticated)
+const currentUserId = computed(() => authState.user?.id || '')
 
 function goBack() {
   router.push('/archive')
