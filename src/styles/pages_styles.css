@@ -81,7 +81,7 @@
   flex-direction: column;
   align-items: stretch;
   justify-content: flex-start;
-  gap: -120px;
+  gap: -240px;
   padding: 0;
   margin: 0;
   background: var(--page-fill);

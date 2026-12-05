@@ -20,7 +20,10 @@ const props = defineProps({
   taskLabel: {
     type: String,
     required: true,
-    validator: (value) => Object.hasOwn(allowedTaskLabels, value),
+    validator: (value) =>
+      ['invite_reviewers', 'check_reviews', 'give_solution', 'published', 'declined'].includes(
+        value,
+      ),
   },
   theme: {
     type: String,
@@ -134,7 +137,7 @@ watch(() => props.manuscript.id, loadUsers)
 
       <section class="content-block-vertical">
         <span class="basic-text-bold">Автор(ы):</span>
-        <ul v-if="authors.length" class="basic-text">
+        <ul v-if="authors.length" class="basic-text" style="margin: 0px">
           <li v-for="author in authors" :key="author.id">
             {{ formatUserName(author) || 'Имя не указано' }}
             <span v-if="author.user_mail">({{ author.user_mail }})</span>
@@ -145,7 +148,7 @@ watch(() => props.manuscript.id, loadUsers)
 
       <section class="content-block-vertical">
         <span class="basic-text-bold">Редактор(ы):</span>
-        <ul v-if="editors.length" class="basic-text">
+        <ul v-if="editors.length" class="basic-text" style="margin: 0px">
           <li v-for="editor in editors" :key="editor.id">
             {{ formatUserName(editor) || 'Имя не указано' }}
             <span v-if="editor.user_mail">({{ editor.user_mail }})</span>

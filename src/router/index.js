@@ -24,6 +24,9 @@ import AddManuscPage from '@/views/main_page/AddManuscPage.vue'
 
 import UserProfilePage from '@/views/profile_page/UserProfilePage.vue'
 
+import EditorLayout from '@/layouts/editor_page/EditorLayout.vue'
+import EditorPage from '@/views/editor_page/EditorPage.vue'
+
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
@@ -47,6 +50,7 @@ const router = createRouter({
       component: EnterRegisterPage,
       meta: { formMode: 'passwordRecovery' },
     },
+    /*---------------Главная страница----------------*/
     {
       path: '/',
       component: MainLayout,
@@ -125,6 +129,33 @@ const router = createRouter({
           name: 'user-profile',
           component: UserProfilePage,
           meta: { requiresAuth: true },
+        },
+      ],
+    },
+    /*---------------Страница редактора----------------*/
+    {
+      path: '/editor',
+      component: EditorLayout,
+      meta: { requiresAuth: true },
+      children: [
+        {
+          path: '',
+          redirect: { name: 'editor-tasks' },
+        },
+        {
+          path: 'tasks',
+          name: 'editor-tasks',
+          component: EditorPage,
+        },
+        {
+          path: 'manuscripts',
+          name: 'editor-manuscripts',
+          component: EditorPage,
+        },
+        {
+          path: 'analityc',
+          name: 'editor-analytics',
+          component: EditorPage,
         },
       ],
     },

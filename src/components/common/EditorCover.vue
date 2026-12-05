@@ -4,10 +4,7 @@
 --------------------------------------------->
 
 <script setup>
-import { ref } from 'vue'
-
-// Активный раздел редактора
-const activeSection = ref('tasks')
+import { ref, watch } from 'vue'
 
 // События, передаваемые родительскому компоненту
 const emit = defineEmits(['home', 'tasks', 'manuscripts', 'analytics'])
@@ -22,6 +19,22 @@ const selectSection = (section) => {
   activeSection.value = section
   emit(section)
 }
+
+const props = defineProps({
+  activeSection: {
+    type: String,
+    default: 'tasks',
+  },
+})
+
+const activeSection = ref(props.activeSection)
+
+watch(
+  () => props.activeSection,
+  (section) => {
+    activeSection.value = section
+  },
+)
 </script>
 
 <template>

@@ -31,6 +31,10 @@ function openHomePage() {
 function showPlaceholder(sectionName) {
   console.info(`Раздел «${sectionName}» пока не подключён`)
 }
+
+function openEditorPage() {
+  router.push({ name: 'editor-tasks' })
+}
 </script>
 
 <template>
@@ -47,7 +51,7 @@ function showPlaceholder(sectionName) {
       v-if="canOpenEditorPage"
       type="button"
       class="text-button main-navigation-role-item"
-      @click="showPlaceholder('Страница редактора')"
+      @click="openEditorPage"
     >
       <span class="basic-text-bold">Страница редактора</span>
     </button>
