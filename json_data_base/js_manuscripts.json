@@ -4,10 +4,7 @@
     "manusc_state": "publish",
     "manusc_date_sent": "2024-01-15",
     "manusc_date_solution": "2024-05-20",
-    "manusc_authors_id": [
-      "usr-0001-mj3k",
-      "usr-0002-qw8e"
-    ],
+    "manusc_authors_id": ["usr-0001-mj3k", "usr-0002-qw8e"],
     "manusc_version": 1,
     "manusc_title": "Голографическая запутанность как источник эффективной кривизны в AdS/CFT-соответствии",
     "manusc_section": "physic",
@@ -23,34 +20,19 @@
       "../public/manuscripts/holographic_entanglement_curvature.pdf",
       "../public/manuscripts/holographic_entanglement_curvature.tex"
     ],
-    "manusc_cover_letters": [
-      "../public/manuscripts/cover_letter_holographic_entanglement.pdf"
-    ],
+    "manusc_cover_letters": ["../public/manuscripts/cover_letter_holographic_entanglement.pdf"],
     "manusc_cover": "../public/manuscripts/media/holographic_entanglement_cover.png",
     "manusc_literature": [
       "Maldacena J. The Large N Limit of Superconformal Field Theories and Supergravity // Adv. Theor. Math. Phys. 1998. Vol. 2. P. 231–252.",
       "Ryu S., Takayanagi T. Holographic Derivation of Entanglement Entropy from AdS/CFT // Phys. Rev. Lett. 2006. Vol. 96. Art. 181602."
     ],
-    "manusc_gratitude": [
-      "Институт теоретической и математической физики"
-    ],
+    "manusc_gratitude": ["Институт теоретической и математической физики"],
     "manusc_note": "Принята после двух раундов рецензирования.",
-    "reviewers_invited": [
-      "usr-0006-gh2n",
-      "usr-0007-mn4k",
-      "usr-0008-pl9d"
-    ],
-    "reviewers_accept": [
-      "usr-0006-gh2n",
-      "usr-0007-mn4k"
-    ],
-    "reviewers_declined": [
-      "usr-0008-pl9d"
-    ],
+    "reviewers_invited": ["usr-0006-gh2n", "usr-0007-mn4k", "usr-0008-pl9d"],
+    "reviewers_accept": ["usr-0006-gh2n", "usr-0007-mn4k"],
+    "reviewers_declined": ["usr-0008-pl9d"],
     "reviews": [],
-    "editors": [
-      "usr-0005-cv7b"
-    ],
+    "editors": ["usr-0005-cv7b", "usr-0001-mj3k"],
     "events": [
       {
         "version": 1,
@@ -71,9 +53,7 @@
     "manusc_state": "publish",
     "manusc_date_sent": "2024-02-03",
     "manusc_date_solution": "2024-06-11",
-    "manusc_authors_id": [
-      "usr-0004-za1x"
-    ],
+    "manusc_authors_id": ["usr-0004-za1x"],
     "manusc_version": 1,
     "manusc_title": "Спектральная геометрия фрактальных графов и аномальная диффузия на них",
     "manusc_section": "math",
@@ -89,31 +69,19 @@
       "../public/manuscripts/spectral_geometry_fractal_graphs.tex",
       "../public/manuscripts/spectral_geometry_fractal_graphs.pdf"
     ],
-    "manusc_cover_letters": [
-      "../public/manuscripts/cover_letter_spectral_fractal.pdf"
-    ],
+    "manusc_cover_letters": ["../public/manuscripts/cover_letter_spectral_fractal.pdf"],
     "manusc_cover": "../public/manuscripts/media/spectral_fractal_cover.png",
     "manusc_literature": [
       "Kigami J. Analysis on Fractals. Cambridge: Cambridge University Press, 2001.",
       "Hambly B. M., Kumagai T. Diffusion on the Sierpinski gasket // Probab. Theory Related Fields. 1999. Vol. 114. P. 413–435."
     ],
-    "manusc_gratitude": [
-      "МГУ им. М. В. Ломоносова"
-    ],
+    "manusc_gratitude": ["МГУ им. М. В. Ломоносова"],
     "manusc_note": "Опубликована",
-    "reviewers_invited": [
-      "usr-0007-mn4k",
-      "usr-0008-pl9d"
-    ],
-    "reviewers_accept": [
-      "usr-0007-mn4k",
-      "usr-0008-pl9d"
-    ],
+    "reviewers_invited": ["usr-0007-mn4k", "usr-0008-pl9d"],
+    "reviewers_accept": ["usr-0007-mn4k", "usr-0008-pl9d"],
     "reviewers_declined": [],
     "reviews": [],
-    "editors": [
-      "usr-0002-qw8e"
-    ],
+    "editors": ["usr-0002-qw8e", "usr-0001-mj3k"],
     "events": [
       {
         "version": 1,
@@ -134,10 +102,7 @@
     "manusc_state": "publish",
     "manusc_date_sent": "2024-03-10",
     "manusc_date_solution": "2024-08-01",
-    "manusc_authors_id": [
-      "usr-0009-ty6r",
-      "usr-0006-gh2n"
-    ],
+    "manusc_authors_id": ["usr-0009-ty6r", "usr-0006-gh2n"],
     "manusc_version": 1,
     "manusc_title": "Гравитационно-волновые послесвечения от слияний первичных чёрных дыр в кластеризованных гало тёмной материи",
     "manusc_section": "astronomy",
@@ -166,22 +131,11 @@
       "International Centre for Theoretical Sciences"
     ],
     "manusc_note": "Опубликована",
-    "reviewers_invited": [
-      "usr-0007-mn4k",
-      "usr-0008-pl9d",
-      "usr-0005-cv7b"
-    ],
-    "reviewers_accept": [
-      "usr-0008-pl9d",
-      "usr-0005-cv7b"
-    ],
-    "reviewers_declined": [
-      "usr-0007-mn4k"
-    ],
+    "reviewers_invited": ["usr-0007-mn4k", "usr-0008-pl9d", "usr-0005-cv7b"],
+    "reviewers_accept": ["usr-0008-pl9d", "usr-0005-cv7b"],
+    "reviewers_declined": ["usr-0007-mn4k"],
     "reviews": [],
-    "editors": [
-      "usr-0004-za1x"
-    ],
+    "editors": ["usr-0004-za1x", "usr-0001-mj3k"],
     "events": [
       {
         "version": 1,
@@ -202,9 +156,7 @@
     "manusc_state": "declined",
     "manusc_date_sent": "2024-04-05",
     "manusc_date_solution": "2024-07-18",
-    "manusc_authors_id": [
-      "usr-0011-ab8c"
-    ],
+    "manusc_authors_id": ["usr-0011-ab8c"],
     "manusc_version": 1,
     "manusc_title": "Магнитные скирмионы в ван-дер-ваальсовых гетероструктурах: управление топологией электрическим полем",
     "manusc_section": "physic",
@@ -225,22 +177,13 @@
     "manusc_literature": [
       "Fert A., Reyren N., Cros V. Magnetic skyrmions: advances in physics and potential applications // Nat. Rev. Mater. 2017. Vol. 2. Art. 17031."
     ],
-    "manusc_gratitude": [
-      "University of Twente"
-    ],
+    "manusc_gratitude": ["University of Twente"],
     "manusc_note": "Отлонена",
-    "reviewers_invited": [
-      "usr-0003-rt5y",
-      "usr-0008-pl9d"
-    ],
-    "reviewers_accept": [
-      "usr-0003-rt5y"
-    ],
+    "reviewers_invited": ["usr-0003-rt5y", "usr-0008-pl9d"],
+    "reviewers_accept": ["usr-0003-rt5y"],
     "reviewers_declined": [],
     "reviews": [],
-    "editors": [
-      "usr-0002-qw8e"
-    ],
+    "editors": ["usr-0002-qw8e", "usr-0001-mj3k"],
     "events": [
       {
         "version": 1,
@@ -261,10 +204,7 @@
     "manusc_state": "declined",
     "manusc_date_sent": "2024-05-12",
     "manusc_date_solution": "2024-09-02",
-    "manusc_authors_id": [
-      "usr-0012-de5v",
-      "usr-0004-za1x"
-    ],
+    "manusc_authors_id": ["usr-0012-de5v", "usr-0004-za1x"],
     "manusc_version": 1,
     "manusc_title": "Стохастическая модель морфогенеза с топологической регуляцией межклеточных контактов",
     "manusc_section": "math_model",
@@ -276,32 +216,19 @@
       "топология сети",
       "бифуркации"
     ],
-    "manusc_files": [
-      "../public/manuscripts/stochastic_morphogenesis_network.tex"
-    ],
-    "manusc_cover_letters": [
-      "../public/manuscripts/cover_letter_skyrmions_vdw.pdf"
-    ],
+    "manusc_files": ["../public/manuscripts/stochastic_morphogenesis_network.tex"],
+    "manusc_cover_letters": ["../public/manuscripts/cover_letter_skyrmions_vdw.pdf"],
     "manusc_cover": "../public/manuscripts/media/morphogenesis_cover.png",
     "manusc_literature": [
       "Turing A. M. The Chemical Basis of Morphogenesis // Philos. Trans. R. Soc. B. 1952. Vol. 237. P. 37–72."
     ],
     "manusc_gratitude": [],
     "manusc_note": "Отклонена",
-    "reviewers_invited": [
-      "usr-0006-gh2n",
-      "usr-0008-pl9d"
-    ],
-    "reviewers_accept": [
-      "usr-0006-gh2n"
-    ],
-    "reviewers_declined": [
-      "usr-0008-pl9d"
-    ],
+    "reviewers_invited": ["usr-0006-gh2n", "usr-0008-pl9d"],
+    "reviewers_accept": ["usr-0006-gh2n"],
+    "reviewers_declined": ["usr-0008-pl9d"],
     "reviews": [],
-    "editors": [
-      "usr-0004-za1x"
-    ],
+    "editors": ["usr-0004-za1x", "usr-0001-mj3k"],
     "events": [
       {
         "version": 1,
@@ -322,10 +249,7 @@
     "manusc_state": "in_work",
     "manusc_date_sent": "2024-09-14",
     "manusc_date_solution": "none",
-    "manusc_authors_id": [
-      "usr-0008-pl9d",
-      "usr-0006-gh2n"
-    ],
+    "manusc_authors_id": ["usr-0008-pl9d", "usr-0006-gh2n"],
     "manusc_version": 1,
     "manusc_title": "Квантовая коррекция ошибок на гиперболических кодах с локальными проверками",
     "manusc_section": "it",
@@ -337,12 +261,8 @@
       "стабилизаторы",
       "декодирование"
     ],
-    "manusc_files": [
-      "../public/manuscripts/hyperbolic_quantum_ldpc.tex"
-    ],
-    "manusc_cover_letters": [
-      "../public/manuscripts/cover_letter_hyperbolic_ldpc.pdf"
-    ],
+    "manusc_files": ["../public/manuscripts/hyperbolic_quantum_ldpc.tex"],
+    "manusc_cover_letters": ["../public/manuscripts/cover_letter_hyperbolic_ldpc.pdf"],
     "manusc_cover": "../public/manuscripts/media/hyperbolic_ldpc_cover.png",
     "manusc_literature": [
       "Gottesman D. Stabilizer Codes and Quantum Error Correction. PhD thesis. Caltech, 1997.",
@@ -353,20 +273,11 @@
       "International Centre for Theoretical Sciences"
     ],
     "manusc_note": "Находится на рассмотрении",
-    "reviewers_invited": [
-      "usr-0007-mn4k",
-      "usr-0003-rt5y"
-    ],
-    "reviewers_accept": [
-      "usr-0007-mn4k"
-    ],
-    "reviewers_declined": [
-      "usr-0003-rt5y"
-    ],
+    "reviewers_invited": ["usr-0007-mn4k", "usr-0003-rt5y"],
+    "reviewers_accept": ["usr-0007-mn4k"],
+    "reviewers_declined": ["usr-0003-rt5y"],
     "reviews": [],
-    "editors": [
-      "usr-0005-cv7b"
-    ],
+    "editors": ["usr-0005-cv7b", "usr-0001-mj3k"],
     "events": [
       {
         "version": 1,
@@ -387,10 +298,7 @@
     "manusc_state": "in_work",
     "manusc_date_sent": "2024-10-01",
     "manusc_date_solution": "none",
-    "manusc_authors_id": [
-      "usr-0007-mn4k",
-      "usr-0003-rt5y"
-    ],
+    "manusc_authors_id": ["usr-0007-mn4k", "usr-0003-rt5y"],
     "manusc_version": 1,
     "manusc_title": "Термодинамическая неопределённость в квантовых машинах Отто с конечным временем цикла",
     "manusc_section": "mechanic",
@@ -402,30 +310,20 @@
       "конечное время",
       "ионные ловушки"
     ],
-    "manusc_files": [
-      "../public/manuscripts/thermodynamic_uncertainty_otto.tex"
-    ],
+    "manusc_files": ["../public/manuscripts/thermodynamic_uncertainty_otto.tex"],
     "manusc_cover_letters": [],
     "manusc_cover": "",
     "manusc_literature": [
       "Kosloff R. Quantum Thermodynamics: A Dynamical Viewpoint // Entropy. 2013. Vol. 15. P. 2100–2128.",
       "Vinjanampathy S., Anders J. Quantum thermodynamics // Contemp. Phys. 2016. Vol. 57. P. 545–579."
     ],
-    "manusc_gratitude": [
-      "Институт теоретической физики им. Л. Д. Ландау"
-    ],
+    "manusc_gratitude": ["Институт теоретической физики им. Л. Д. Ландау"],
     "manusc_note": "Находится на рассмотрении",
-    "reviewers_invited": [
-      "usr-0006-gh2n",
-      "usr-0008-pl9d",
-      "usr-0005-cv7b"
-    ],
+    "reviewers_invited": ["usr-0006-gh2n", "usr-0008-pl9d", "usr-0005-cv7b"],
     "reviewers_accept": [],
     "reviewers_declined": [],
     "reviews": [],
-    "editors": [
-      "usr-0002-qw8e"
-    ],
+    "editors": ["usr-0002-qw8e", "usr-0001-mj3k"],
     "events": [
       {
         "version": 1,
@@ -446,11 +344,7 @@
     "manusc_state": "in_work",
     "manusc_date_sent": "2024-11-05",
     "manusc_date_solution": "none",
-    "manusc_authors_id": [
-      "usr-0005-cv7b",
-      "usr-0010-ws3f",
-      "usr-0001-mj3k"
-    ],
+    "manusc_authors_id": ["usr-0005-cv7b", "usr-0010-ws3f", "usr-0001-mj3k"],
     "manusc_version": 1,
     "manusc_title": "Адаптивные тензорные сети для решения многомасштабных уравнений в частных производных",
     "manusc_section": "mechanic",
@@ -462,12 +356,8 @@
       "численные методы",
       "уравнение Шрёдингера"
     ],
-    "manusc_files": [
-      "../public/manuscripts/adaptive_tensor_networks_pde.tex"
-    ],
-    "manusc_cover_letters": [
-      "../public/manuscripts/cover_letter_adaptive_tensor.docx"
-    ],
+    "manusc_files": ["../public/manuscripts/adaptive_tensor_networks_pde.tex"],
+    "manusc_cover_letters": ["../public/manuscripts/cover_letter_adaptive_tensor.docx"],
     "manusc_cover": "../public/manuscripts/media/adaptive_tensor_cover.png",
     "manusc_literature": [
       "Oseledets I. V. Tensor-Train Decomposition // SIAM J. Sci. Comput. 2011. Vol. 33. P. 2295–2317.",
@@ -483,9 +373,7 @@
     "reviewers_accept": [],
     "reviewers_declined": [],
     "reviews": [],
-    "editors": [
-      "usr-0004-za1x"
-    ],
+    "editors": ["usr-0004-za1x", "usr-0001-mj3k"],
     "events": [
       {
         "version": 1,
@@ -506,11 +394,7 @@
     "manusc_state": "publish",
     "manusc_date_sent": "2024-06-01",
     "manusc_date_solution": "2024-06-15",
-    "manusc_authors_id": [
-      "usr-0001-mj3k",
-      "usr-0002-qw8e",
-      "usr-0003-rt5y"
-    ],
+    "manusc_authors_id": ["usr-0001-mj3k", "usr-0002-qw8e", "usr-0003-rt5y"],
     "manusc_version": 1,
     "manusc_title": "К юбилею профессора Л. Д. Ландау: полвека идей, опередивших время",
     "manusc_section": "congrat",
@@ -522,12 +406,8 @@
       "конденсированное состояние",
       "история науки"
     ],
-    "manusc_files": [
-      "../public/manuscripts/landau_jubilee_ideas.tex"
-    ],
-    "manusc_cover_letters": [
-      "../public/manuscripts/cover_letter_landau_jubilee.pdf"
-    ],
+    "manusc_files": ["../public/manuscripts/landau_jubilee_ideas.tex"],
+    "manusc_cover_letters": ["../public/manuscripts/cover_letter_landau_jubilee.pdf"],
     "manusc_cover": "../public/manuscripts/media/skyrmions_vdw_cover.png",
     "manusc_literature": [
       "Ландау Л. Д., Лифшиц Е. М. Теоретическая физика: в 10 т. М.: Наука, 1965–1982.",
@@ -538,19 +418,11 @@
       "Институт теоретической и математической физики"
     ],
     "manusc_note": "Опубликована в юбилейном выпуске.",
-    "reviewers_invited": [
-      "usr-0005-cv7b",
-      "usr-0007-mn4k"
-    ],
-    "reviewers_accept": [
-      "usr-0005-cv7b",
-      "usr-0007-mn4k"
-    ],
+    "reviewers_invited": ["usr-0005-cv7b", "usr-0007-mn4k"],
+    "reviewers_accept": ["usr-0005-cv7b", "usr-0007-mn4k"],
     "reviewers_declined": [],
     "reviews": [],
-    "editors": [
-      "usr-0003-rt5y"
-    ],
+    "editors": ["usr-0003-rt5y", "usr-0001-mj3k"],
     "events": [
       {
         "version": 1,
@@ -571,10 +443,7 @@
     "manusc_state": "in_work",
     "manusc_date_sent": "2024-12-20",
     "manusc_date_solution": "none",
-    "manusc_authors_id": [
-      "usr-0005-cv7b",
-      "usr-0011-ab8c"
-    ],
+    "manusc_authors_id": ["usr-0005-cv7b", "usr-0011-ab8c"],
     "manusc_version": 1,
     "manusc_title": "Квантовые поправки к гравитационному линзированию в присутствии аксионов",
     "manusc_section": "physic",
@@ -586,29 +455,20 @@
       "дуальный тензор",
       "космология"
     ],
-    "manusc_files": [
-      "../public/manuscripts/quantum_corrections_axion_lensing.tex"
-    ],
-    "manusc_cover_letters": [
-      "../public/manuscripts/cover_letter_axion_lensing.docx"
-    ],
+    "manusc_files": ["../public/manuscripts/quantum_corrections_axion_lensing.tex"],
+    "manusc_cover_letters": ["../public/manuscripts/cover_letter_axion_lensing.docx"],
     "manusc_cover": "",
     "manusc_literature": [
       "Peccei R. D., Quinn H. R. CP Conservation in the Presence of Pseudoparticles // Phys. Rev. Lett. 1977. Vol. 38. P. 1440–1443.",
       "Wilczek F. Two Applications of Axion Electrodynamics // Phys. Rev. Lett. 1987. Vol. 58. P. 1799–1802."
     ],
-    "manusc_gratitude": [
-      "Институт ядерных исследований РАН",
-      "University of Twente"
-    ],
+    "manusc_gratitude": ["Институт ядерных исследований РАН", "University of Twente"],
     "manusc_note": "Находится на рассмотрении",
     "reviewers_invited": [],
     "reviewers_accept": [],
     "reviewers_declined": [],
     "reviews": [],
-    "editors": [
-      "usr-0002-qw8e"
-    ],
+    "editors": ["usr-0002-qw8e", "usr-0001-mj3k"],
     "events": [
       {
         "version": 1,
@@ -629,19 +489,12 @@
     "manusc_state": "in_work",
     "manusc_date_sent": "2026-12-02",
     "manusc_date_solution": "",
-    "manusc_authors_id": [
-      "usr-0002-qw8e",
-      "usr-0003-rt5y"
-    ],
+    "manusc_authors_id": ["usr-0002-qw8e", "usr-0003-rt5y"],
     "manusc_version": 8,
     "manusc_title": "Тестовая рукопись №1 изменено",
     "manusc_section": "dyn_multi_media",
     "manusc_annotation": "вепарпарлроро",
-    "manusc_key_words": [
-      "ключевое слово №1",
-      "ключевое слово №2",
-      "№3"
-    ],
+    "manusc_key_words": ["ключевое слово №1", "ключевое слово №2", "№3"],
     "manusc_files": [
       "../public/manuscripts/Доп_файл_к_тестовой_рукописи.docx",
       "../public/manuscripts/Тестовая_рукопись_Орлов_Соколова1.docx"
@@ -654,9 +507,7 @@
     "reviewers_invited": [],
     "reviewers_accept": [],
     "reviewers_declined": [],
-    "editors": [
-      "usr-0001-mj3k"
-    ],
+    "editors": ["usr-0001-mj3k"],
     "events": [
       {
         "version": 1,

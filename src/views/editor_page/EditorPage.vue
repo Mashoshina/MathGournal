@@ -63,6 +63,6 @@ function goToSection(section) {
 .editor-page-content {
   position: relative;
   z-index: 1;
-  margin-top: -160px;
+  margin-top: -180px;
 }
 </style>

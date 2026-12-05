@@ -162,7 +162,7 @@ onMounted(loadData)
     </nav>
 
     <div class="content-block-vertical">
-      <label for="editor-task-search" class="text-h2">Поиск задач</label>
+      <span for="editor-task-search" class="text-h2">Поиск задач</span>
       <input
         id="editor-task-search"
         v-model="searchQuery"
@@ -171,7 +171,6 @@ onMounted(loadData)
         placeholder="По названию рукописи или ФИО автора"
       />
 
-      <label for="editor-task-date-order" class="basic-text-bold">Сортировка по дате</label>
       <select id="editor-task-date-order" v-model="dateOrder" class="enter-box">
         <option value="newest">Сначала новые</option>
         <option value="oldest">Сначала старые</option>
