@@ -4,6 +4,7 @@ import { useRoute, useRouter } from 'vue-router'
 
 import EditorCover from '@/components/common/EditorCover.vue'
 import TasksContent from '@/components/modules/editor_page/TasksContent.vue'
+import ManuscriptContent from '@/components/modules/editor_page/ManuscriptContent.vue'
 import { authState } from '@/stores/auth'
 
 const route = useRoute()
@@ -46,10 +47,11 @@ function goToSection(section) {
     <div class="editor-page-content">
       <TasksContent v-if="activeSection === 'tasks'" :current-user-id="currentUserId" />
 
-      <section v-else-if="activeSection === 'manuscripts'" class="content-container">
-        <h2 class="text-h2">Рукописи</h2>
-        <p class="basic-text">Этот раздел пока находится в разработке.</p>
-      </section>
+      <ManuscriptContent
+        v-else-if="activeSection === 'manuscripts'"
+        :current-user-id="currentUserId"
+        @open="openManuscript"
+      />
 
       <section v-else class="content-container">
         <h2 class="text-h2">Аналитика</h2>

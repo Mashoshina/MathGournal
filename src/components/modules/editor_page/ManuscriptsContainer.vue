@@ -18,12 +18,6 @@ defineProps({
           item && typeof item === 'object' && item.manuscript && typeof item.taskLabel === 'string',
       ),
   },
-  // Тема передаётся сверху от layout-а.
-  theme: {
-    type: String,
-    default: 'editor',
-    validator: (value) => ['editor', 'reviewer'].includes(value),
-  },
 })
 
 const emit = defineEmits(['open'])
@@ -40,7 +34,6 @@ function openManuscript(manuscript) {
       :key="item.manuscript.id"
       :manuscript="item.manuscript"
       :task-label="item.taskLabel"
-      :theme="theme"
       @open="openManuscript"
     />
 

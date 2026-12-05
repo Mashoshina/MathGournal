@@ -8,11 +8,6 @@ const props = defineProps({
     type: Array,
     default: () => [],
   },
-  theme: {
-    type: String,
-    default: 'editor',
-    validator: (value) => ['editor', 'reviewer'].includes(value),
-  },
 })
 
 const emit = defineEmits(['open'])
@@ -32,5 +27,5 @@ function openManuscript(manuscript) {
 </script>
 
 <template>
-  <ManuscriptsContainer :manuscripts="inWorkItems" :theme="theme" @open="openManuscript" />
+  <ManuscriptsContainer :manuscripts="inWorkItems" @open="openManuscript" />
 </template>

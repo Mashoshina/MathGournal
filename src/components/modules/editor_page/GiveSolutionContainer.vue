@@ -8,10 +8,6 @@ const props = defineProps({
     type: Array,
     default: () => [],
   },
-  theme: {
-    type: String,
-    default: 'editor',
-  },
 })
 
 const emit = defineEmits(['open'])
@@ -75,6 +71,6 @@ onMounted(loadReviews)
 </script>
 
 <template>
-  <ManuscriptsContainer :manuscripts="giveSolutionItems" :theme="theme" @open="openManuscript" />
+  <ManuscriptsContainer :manuscripts="giveSolutionItems" @open="openManuscript" />
   <p v-if="loadError" class="basic-text" role="alert">{{ loadError }}</p>
 </template>

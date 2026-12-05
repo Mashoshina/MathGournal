@@ -11,11 +11,6 @@ const props = defineProps({
     type: String,
     required: true,
   },
-  theme: {
-    type: String,
-    default: 'editor',
-    validator: (value) => ['editor', 'reviewer'].includes(value),
-  },
 })
 
 const emit = defineEmits(['open'])
@@ -187,21 +182,18 @@ onMounted(loadData)
       <InviteReviewersContainer
         v-if="mode === 'invite'"
         :manuscripts="visibleManuscripts"
-        :theme="theme"
         @open="openManuscript"
       />
 
       <CheckReviewsContainer
         v-else-if="mode === 'check'"
         :manuscripts="visibleManuscripts"
-        :theme="theme"
         @open="openManuscript"
       />
 
       <GiveSolutionContainer
         v-else-if="mode === 'solution' && canMakeDecision"
         :manuscripts="visibleManuscripts"
-        :theme="theme"
         @open="openManuscript"
       />
     </template>
