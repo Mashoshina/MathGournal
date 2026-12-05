@@ -10,6 +10,7 @@ const allowedTaskLabels = {
   give_solution: 'Принять решение',
   published: 'Опубликовано',
   declined: 'Отклонено',
+  in_work: 'Текущие',
 }
 
 const props = defineProps({
@@ -21,9 +22,14 @@ const props = defineProps({
     type: String,
     required: true,
     validator: (value) =>
-      ['invite_reviewers', 'check_reviews', 'give_solution', 'published', 'declined'].includes(
-        value,
-      ),
+      [
+        'invite_reviewers',
+        'check_reviews',
+        'give_solution',
+        'published',
+        'declined',
+        'in_work',
+      ].includes(value),
   },
   theme: {
     type: String,
