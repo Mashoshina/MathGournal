@@ -277,7 +277,7 @@ async function save() {
       <div
         v-for="(file, index) in existingManuscriptFiles"
         :key="`existing-manuscript-${file}-${index}`"
-        class="content-block-horizontal file-row"
+        class="content-block-horizontal"
       >
         <span class="basic-text">{{ fileName(file) }}</span>
         <button
@@ -293,7 +293,7 @@ async function save() {
       <div
         v-for="(file, index) in newManuscriptFiles"
         :key="`new-manuscript-${file.name}-${index}`"
-        class="content-block-horizontal file-row"
+        class="content-block-horizontal"
       >
         <span class="basic-text">{{ file.name }} (новый файл)</span>
         <button
@@ -323,7 +323,7 @@ async function save() {
       <div
         v-for="(file, index) in existingCoverLetterFiles"
         :key="`existing-letter-${file}-${index}`"
-        class="content-block-horizontal file-row"
+        class="content-block-horizontal"
       >
         <span class="basic-text">{{ fileName(file) }}</span>
         <button
@@ -339,7 +339,7 @@ async function save() {
       <div
         v-for="(file, index) in newCoverLetterFiles"
         :key="`new-letter-${file.name}-${index}`"
-        class="content-block-horizontal file-row"
+        class="content-block-horizontal"
       >
         <span class="basic-text">{{ file.name }} (новый файл)</span>
         <button
@@ -366,7 +366,7 @@ async function save() {
     <section class="content-block-vertical">
       <h3 class="text-h2">Обложка рукописи</h3>
 
-      <div v-if="newCoverFile" class="content-block-horizontal file-row">
+      <div v-if="newCoverFile" class="content-block-horizontal">
         <span class="basic-text">{{ newCoverFile.name }} (новая обложка)</span>
         <button
           type="button"
@@ -378,7 +378,7 @@ async function save() {
         </button>
       </div>
 
-      <div v-else-if="existingCover" class="content-block-horizontal file-row">
+      <div v-else-if="existingCover" class="content-block-horizontal">
         <span class="basic-text">{{ fileName(existingCover) }}</span>
         <button
           type="button"

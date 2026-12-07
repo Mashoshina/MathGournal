@@ -4,9 +4,17 @@ import DeclinedManuscriptModule from '@/components/modules/DeclinedManuscriptMod
 import InWorkUserManuscriptModule from './InWorkUserManuscriptModule.vue'
 
 defineProps({
-  manuscript: { type: Object, required: true },
-  currentUserId: { type: String, required: true },
+  manuscript: {
+    type: Object,
+    required: true,
+  },
+  currentUserId: {
+    type: String,
+    required: true,
+  },
 })
+
+const emit = defineEmits(['updated'])
 </script>
 
 <template>
@@ -24,6 +32,7 @@ defineProps({
     v-else-if="manuscript.manusc_state === 'in_work'"
     :manuscript="manuscript"
     :current-user-id="currentUserId"
+    @updated="emit('updated', $event)"
   />
   <p v-else class="basic-text">Неизвестный статус рукописи.</p>
 </template>

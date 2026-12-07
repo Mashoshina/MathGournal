@@ -1,22 +1,53 @@
 <script setup>
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
+
 import ManuscriptContentModule from './ManuscriptContentModule.vue'
 import ManuscriptChangeContentModule from './ManuscriptChangeContentModule.vue'
 import ManuscriptsReviewsModule from './ManuscriptsReviewsModule.vue'
 import ManuscriptHistoryModule from '@/components/modules/ManuscriptHistoryModule.vue'
 
 const props = defineProps({
-  manuscript: { type: Object, required: true },
-  currentUserId: { type: String, required: true },
+  manuscript: {
+    type: Object,
+    required: true,
+  },
+  currentUserId: {
+    type: String,
+    required: true,
+  },
 })
 
+const emit = defineEmits(['updated'])
+
+const route = useRoute()
+const router = useRouter()
+
 const activeTab = ref('overview')
-const isEditing = ref(false)
 const manuscript = ref(props.manuscript)
+
+const isEditing = computed(() => route.name === 'user-profile-manuscript-change')
+
+function manuscriptRoute(name, manuscriptData = manuscript.value) {
+  return {
+    name,
+    params: { manuscriptTitle: manuscriptData.manusc_title },
+  }
+}
+
+function startEditing() {
+  router.push(manuscriptRoute('user-profile-manuscript-change'))
+}
+
+function cancelEditing() {
+  router.push(manuscriptRoute('user-profile-manuscript'))
+}
 
 function updateManuscript(updatedManuscript) {
   manuscript.value = updatedManuscript
-  isEditing.value = false
+  emit('updated', updatedManuscript)
+
+  router.replace(manuscriptRoute('user-profile-manuscript', updatedManuscript))
 }
 </script>
 
@@ -39,20 +70,23 @@ function updateManuscript(updatedManuscript) {
       :manuscript="manuscript"
       :current-user-id="currentUserId"
       @saved="updateManuscript"
-      @cancel="isEditing = false"
+      @cancel="cancelEditing"
     />
+
     <ManuscriptContentModule
       v-else-if="activeTab === 'overview'"
       :manuscript="manuscript"
       :current-user-id="currentUserId"
-      @edit="isEditing = true"
+      @edit="startEditing"
       @updated="updateManuscript"
     />
+
     <ManuscriptsReviewsModule
       v-else-if="activeTab === 'reviews'"
       :manuscript="manuscript"
       :current-user-id="currentUserId"
     />
+
     <ManuscriptHistoryModule v-else :manuscript="manuscript" />
   </div>
 </template>

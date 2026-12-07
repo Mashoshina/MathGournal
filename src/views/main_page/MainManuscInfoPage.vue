@@ -2,8 +2,18 @@
 import { computed, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import VueFeather from 'vue-feather'
+import {
+  getManuscriptById,
+  getManuscripts,
+  getRealeses,
+  getUsers,
+  getVolumes,
+  updateUser,
+} from '@/api/gournalApi'
 
-import { getManuscriptById, getManuscripts, getUsers, updateUser } from '@/api/gournalApi'
+// Рядом с остальными состояниями компонента:
+const publicationVolume = ref(null)
+const publicationRelease = ref(null)
 
 const props = defineProps({
   // Можно передать объект рукописи напрямую, если страница используется как дочерний компонент.
@@ -100,6 +110,8 @@ async function loadPageData() {
   isLoading.value = true
   loadError.value = ''
   actionError.value = ''
+  publicationVolume.value = null
+  publicationRelease.value = null
 
   try {
     if (props.manuscript) {
@@ -144,6 +156,28 @@ async function loadPageData() {
   } finally {
     isLoading.value = false
   }
+
+  const [{ data: users }, { data: volumes }, { data: releases }] = await Promise.all([
+    getUsers(),
+    getVolumes(),
+    getRealeses(),
+  ])
+
+  const manuscriptId = String(manuscript.value.id)
+
+  publicationVolume.value =
+    volumes.find((volume) => volume.manuscs_id?.some((id) => String(id) === manuscriptId)) || null
+
+  publicationRelease.value = publicationVolume.value
+    ? releases.find((release) => String(release.id) === String(publicationVolume.value.rel_id)) ||
+      null
+    : null
+
+  const authorIds = manuscript.value.manusc_authors_id ?? []
+  authors.value = users.filter((user) => authorIds.some((id) => String(id) === String(user.id)))
+  currentUser.value = props.currentUserId
+    ? users.find((user) => String(user.id) === String(props.currentUserId)) || null
+    : null
 }
 
 function selectFile(path) {
@@ -207,7 +241,12 @@ watch(
     <template v-else-if="manuscript">
       <section class="content-block-vertical">
         <span class="text-h2">{{ manuscript.manusc_title }}</span>
-
+        <div v-if="publicationVolume && publicationRelease">
+          <span class="basic-text">
+            <strong>Том</strong> {{ publicationRelease.rel_num }} | <strong>Выпуск</strong>
+            {{ publicationVolume.vol_num }}
+          </span>
+        </div>
         <div>
           <span class="basic-text-bold">Раздел: </span>
           <span class="basic-text">

@@ -75,7 +75,7 @@ onMounted(async () => {
       ><strong>Дата отправки: </strong>{{ manuscript.manusc_date_sent }}</span
     >
     <span class="basic-text"
-      ><strong>Дата решения / публикации: </strong
+      ><strong>Дата отклонения / публикации: </strong
       >{{ manuscript.manusc_date_solution || 'Не указана' }}</span
     >
 
@@ -111,9 +111,9 @@ onMounted(async () => {
 
     <section class="content-block-vertical">
       <span class="text-h2">Файлы сопроводительного письма</span>
-      <ul class="basic-text" style="margin: 0px">
+      <ul class="hyperlinks" style="margin: 0px">
         <li v-for="file in manuscript.manusc_cover_letters || []" :key="file">
-          <button type="button" class="text-button hyperlinks" @click="selectFile(file)">
+          <button type="text-button" class="hyperlinks" @click="selectFile(file)">
             {{ fileName(file) }}
           </button>
         </li>

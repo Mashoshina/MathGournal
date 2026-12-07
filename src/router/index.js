@@ -130,6 +130,36 @@ const router = createRouter({
           component: UserProfilePage,
           meta: { requiresAuth: true },
         },
+        {
+          path: 'profile/change_profile_info',
+          name: 'user-profile-change',
+          component: UserProfilePage,
+          meta: { requiresAuth: true },
+        },
+        {
+          path: 'profile/saved_users_manuscripts',
+          name: 'user-profile-saved',
+          component: UserProfilePage,
+          meta: { requiresAuth: true },
+        },
+        {
+          path: 'profile/users_manuscripts',
+          name: 'user-profile-manuscripts',
+          component: UserProfilePage,
+          meta: { requiresAuth: true },
+        },
+        {
+          path: 'profile/users_manuscripts/:manuscriptTitle/change',
+          name: 'user-profile-manuscript-change',
+          component: UserProfilePage,
+          meta: { requiresAuth: true },
+        },
+        {
+          path: 'profile/users_manuscripts/:manuscriptTitle',
+          name: 'user-profile-manuscript',
+          component: UserProfilePage,
+          meta: { requiresAuth: true },
+        },
       ],
     },
     /*---------------Страница редактора----------------*/
