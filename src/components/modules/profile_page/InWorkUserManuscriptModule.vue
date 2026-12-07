@@ -1,4 +1,5 @@
 <script setup>
+/* Модуль просмотра рукописи, находящейся в работе, на странице пользователя */
 import { computed, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 

@@ -1,4 +1,5 @@
 <script setup>
+/* Модуль изменения сведений о рукописи на странице профиля пользователя*/
 import { computed, reactive, ref } from 'vue'
 import VueFeather from 'vue-feather'
 

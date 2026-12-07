@@ -1,4 +1,5 @@
 <script setup>
+/* Изменение сведений о пользователе */
 import { onMounted, reactive, ref } from 'vue'
 import { getUserById, getUsers, updateUser } from '@/api/gournalApi'
 

@@ -1,14 +1,8 @@
 <script setup>
+/* Контейнеры карточек рукописей и задач*/
 import ManuscriptPreview from '@/components/editor/ManuscriptPreview.vue'
 
 defineProps({
-  /**
-   * Элементы вида:
-   * {
-   *   manuscript: { id, manusc_title, ... },
-   *   taskLabel: 'Пригласить рецензентов' | 'Опубликовано' | ...
-   * }
-   */
   manuscripts: {
     type: Array,
     default: () => [],

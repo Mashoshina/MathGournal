@@ -1,4 +1,5 @@
 <script setup>
+/* Раздел рукописей на странице редактора */
 import { computed, onMounted, ref, watch } from 'vue'
 
 import { getManuscripts, getUsers } from '@/api/gournalApi'

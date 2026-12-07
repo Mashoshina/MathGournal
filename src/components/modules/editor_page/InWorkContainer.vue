@@ -1,4 +1,5 @@
 <script setup>
+/* Контейнер карточек рукописей, находящихся в работе */
 import { computed } from 'vue'
 
 import ManuscriptsContainer from './ManuscriptsContainer.vue'

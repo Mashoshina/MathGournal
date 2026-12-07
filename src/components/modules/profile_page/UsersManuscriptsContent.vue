@@ -1,4 +1,5 @@
 <script setup>
+/* Модуль представления информации о рукописи */
 import PublishedManuscriptModule from '@/components/modules/PublishedManuscriptModule.vue'
 import DeclinedManuscriptModule from '@/components/modules/DeclinedManuscriptModule.vue'
 import InWorkUserManuscriptModule from './InWorkUserManuscriptModule.vue'

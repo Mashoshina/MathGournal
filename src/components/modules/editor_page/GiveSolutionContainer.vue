@@ -1,4 +1,5 @@
 <script setup>
+/* Контейнер карточек задач "Принять решение о публикации" */
 import { computed, onMounted, ref } from 'vue'
 import { getReviews } from '@/api/gournalApi'
 import ManuscriptsContainer from './ManuscriptsContainer.vue'

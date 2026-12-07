@@ -1,4 +1,5 @@
 <script setup>
+/* Модуль (раздел) обзора на рукопись */
 import { computed, onMounted, ref } from 'vue'
 import { getUsers, updateManuscript } from '@/api/gournalApi'
 import {

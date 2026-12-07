@@ -1,4 +1,5 @@
 <script setup>
+/* Раздел задач */
 import { computed, onMounted, ref, watch } from 'vue'
 
 import { getManuscripts, getUsers } from '@/api/gournalApi'

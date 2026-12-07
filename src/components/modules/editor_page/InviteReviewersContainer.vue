@@ -1,4 +1,5 @@
 <script setup>
+/* Контейнер карточек задач "Пригласить рецензентов" */
 import { computed } from 'vue'
 import ManuscriptsContainer from './ManuscriptsContainer.vue'
 

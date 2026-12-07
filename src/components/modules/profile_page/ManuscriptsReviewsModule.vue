@@ -1,4 +1,5 @@
 <script setup>
+/* Модуль (раздел) истории рецензий рукописи на странице профиля */
 import { computed, onMounted, ref } from 'vue'
 import { getReviews, getUsers, updateManuscript, updateReview, updateUser } from '@/api/gournalApi'
 import { formatUserName, toPublicFileUrl, fileName } from '@/utils/manuscriptPresentation'

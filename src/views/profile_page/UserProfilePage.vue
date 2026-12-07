@@ -1,4 +1,5 @@
 <script setup>
+/* Страница профиля пользователя */
 import { computed, onMounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 
