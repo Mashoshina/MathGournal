@@ -396,15 +396,15 @@ onMounted(loadData)
 
 <template>
   <section class="content-block-vertical">
-    <p v-if="isLoading" class="basic-text">Загрузка рецензий...</p>
+    <span v-if="isLoading" class="basic-text">Загрузка рецензий...</span>
 
-    <p v-else-if="loadError" class="basic-text" role="alert">
+    <span v-else-if="loadError" class="basic-text" role="alert">
       {{ loadError }}
-    </p>
+    </span>
 
     <template v-else>
       <section class="content-block-vertical">
-        <h2 class="text-h2">Приглашённые рецензенты</h2>
+        <span class="text-h2">Приглашённые рецензенты</span>
 
         <div v-if="invitedReviewers.length" class="content-block-vertical">
           <div
@@ -428,11 +428,11 @@ onMounted(loadData)
           </div>
         </div>
 
-        <p v-else class="basic-text">Новых приглашённых рецензентов нет.</p>
+        <span v-else class="basic-text">Новых приглашённых рецензентов нет.</span>
       </section>
 
       <section class="content-block-vertical">
-        <h2 class="text-h2">Рецензенты, принявшие приглашение</h2>
+        <span class="text-h2">Рецензенты, принявшие приглашение</span>
 
         <div v-if="acceptedReviewers.length" class="content-block-vertical">
           <div
@@ -456,11 +456,11 @@ onMounted(loadData)
           </div>
         </div>
 
-        <p v-else class="basic-text">Нет рецензентов, принявших приглашение.</p>
+        <span v-else class="basic-text">Нет рецензентов, принявших приглашение.</span>
       </section>
 
       <section class="content-block-vertical">
-        <h2 class="text-h2">Рецензенты, отклонившие приглашение</h2>
+        <span class="text-h2">Рецензенты, отклонившие приглашение</span>
 
         <div v-if="declinedReviewers.length" class="content-block-vertical">
           <div
@@ -484,11 +484,11 @@ onMounted(loadData)
           </div>
         </div>
 
-        <p v-else class="basic-text">Нет рецензентов, отклонивших приглашение.</p>
+        <span v-else class="basic-text">Нет рецензентов, отклонивших приглашение.</span>
       </section>
 
       <section v-if="isMainEditor" class="content-block-vertical">
-        <h2 class="text-h2">Поиск и приглашение рецензентов</h2>
+        <span class="text-h2">Поиск и приглашение рецензентов</span>
 
         <input
           v-model="searchQuery"
@@ -514,7 +514,7 @@ onMounted(loadData)
           </button>
         </div>
 
-        <p v-else class="basic-text">Подходящие рецензенты не найдены.</p>
+        <span v-else class="basic-text">Подходящие рецензенты не найдены.</span>
 
         <button
           type="button"
@@ -529,7 +529,7 @@ onMounted(loadData)
       </section>
 
       <section v-if="isMainEditor" class="content-block-vertical">
-        <h2 class="text-h2">Отправленные рецензии</h2>
+        <span class="text-h2">Отправленные рецензии</span>
 
         <div v-if="pendingEditorReviews.length" class="review-list">
           <article
@@ -573,11 +573,11 @@ onMounted(loadData)
           </article>
         </div>
 
-        <p v-else class="basic-text">Новых рецензий не отправлено.</p>
+        <span v-else class="basic-text">Новых рецензий не отправлено.</span>
       </section>
 
       <section class="content-block-vertical">
-        <h2 class="text-h2">Принятые рецензии</h2>
+        <span class="text-h2">Принятые рецензии</span>
 
         <div v-if="acceptedEditorReviews.length" class="review-list">
           <article
@@ -605,11 +605,11 @@ onMounted(loadData)
           </article>
         </div>
 
-        <p v-else class="basic-text">Нет принятых рецензий.</p>
+        <span v-else class="basic-text">Нет принятых рецензий.</span>
       </section>
 
       <section v-if="isMainEditor" class="content-block-vertical">
-        <h2 class="text-h2">Отклонённые рецензии</h2>
+        <span class="text-h2">Отклонённые рецензии</span>
 
         <div v-if="declinedEditorReviews.length" class="review-list">
           <article
@@ -637,11 +637,11 @@ onMounted(loadData)
           </article>
         </div>
 
-        <p v-else class="basic-text">Нет отклонённых рецензий.</p>
+        <span v-else class="basic-text">Нет отклонённых рецензий.</span>
       </section>
 
       <section v-if="isMainEditor" class="content-block-vertical">
-        <h2 class="text-h2">Рецензии для авторов</h2>
+        <span class="text-h2">Рецензии для авторов</span>
 
         <div v-if="authorReviews.length" class="review-list">
           <article
@@ -670,16 +670,16 @@ onMounted(loadData)
           </article>
         </div>
 
-        <p v-else class="basic-text">Рецензий для авторов пока нет.</p>
+        <span v-else class="basic-text">Рецензий для авторов пока нет.</span>
       </section>
 
       <section v-if="isMainEditor && declinedEditorReviews.length" class="content-block-vertical">
-        <h2 class="text-h2">Отклонённые рецензии редактора</h2>
+        <span class="text-h2">Отклонённые рецензии</span>
       </section>
 
-      <p v-if="actionError" class="basic-text review-error" role="alert">
+      <span v-if="actionError" class="basic-text review-error" role="alert">
         {{ actionError }}
-      </p>
+      </span>
     </template>
   </section>
 </template>

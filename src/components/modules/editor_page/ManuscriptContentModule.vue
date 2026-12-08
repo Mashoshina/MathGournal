@@ -234,41 +234,41 @@ onMounted(loadRelatedData)
 
 <template>
   <div class="content-block-vertical">
-    <h2 class="text-h2">{{ manuscript.manusc_title }}</h2>
+    <span class="text-h2">{{ manuscript.manusc_title }}</span>
 
-    <p class="basic-text">
+    <span class="basic-text">
       <strong>Раздел: </strong>
       {{ sectionNames[manuscript.manusc_section] || manuscript.manusc_section || 'Не указан' }}
-    </p>
-    <p class="basic-text">
+    </span>
+    <span class="basic-text">
       <strong>Версия: </strong>{{ manuscript.manusc_version ?? 'Не указана' }}
       <span> | </span>
       <strong>Рукопись отправлена: </strong>{{ manuscript.manusc_date_sent || 'Не указана' }}
-    </p>
+    </span>
 
-    <p v-if="manuscript.manusc_state !== 'in_work'" class="basic-text">
+    <span v-if="manuscript.manusc_state !== 'in_work'" class="basic-text">
       <strong>Дата публикации / отклонения: </strong>
       {{ manuscript.manusc_date_solution || 'Не указана' }}
-    </p>
+    </span>
 
-    <p v-if="manuscript.manusc_state === 'publish' && publicationVolume" class="basic-text">
+    <span v-if="manuscript.manusc_state === 'publish' && publicationVolume" class="basic-text">
       <strong>Том: </strong>{{ publicationRelease?.rel_num ?? '—' }}
       <span> | </span>
       <strong>Выпуск: </strong>{{ publicationVolume.vol_num ?? '—' }}
-    </p>
+    </span>
 
     <section class="content-block-vertical">
-      <h3 class="text-h2">Аннотация</h3>
-      <p class="basic-text">{{ manuscript.manusc_annotation || 'Нет аннотации' }}</p>
-      <h3 class="text-h2">Ключевые слова</h3>
-      <p class="basic-text">
+      <span class="text-h2">Аннотация</span>
+      <span class="basic-text">{{ manuscript.manusc_annotation || 'Нет аннотации' }}</span>
+      <span class="text-h2">Ключевые слова</span>
+      <span class="basic-text">
         {{ (manuscript.manusc_key_words || []).join('; ') || 'Нет ключевых слов' }}
-      </p>
+      </span>
     </section>
 
     <section class="content-block-vertical">
-      <h3 class="text-h2">Автор(ы)</h3>
-      <ul class="basic-text">
+      <span class="text-h2">Автор(ы)</span>
+      <ul class="basic-text" style="margin: 0px">
         <li v-for="author in authors" :key="author.id">
           {{ formatUserName(author) }} <span v-if="author.user_mail">({{ author.user_mail }})</span>
         </li>
@@ -276,8 +276,8 @@ onMounted(loadRelatedData)
     </section>
 
     <section class="content-block-vertical">
-      <h3 class="text-h2">Файлы рукописи</h3>
-      <ul class="basic-text">
+      <span class="text-h2">Файлы рукописи</span>
+      <ul class="basic-text" style="margin: 0px">
         <li v-for="file in manuscript.manusc_files || []" :key="file">
           <a :href="downloadUrl(file)" :download="fileName(file)" class="hyperlinks">
             {{ fileName(file) }}
@@ -287,8 +287,8 @@ onMounted(loadRelatedData)
     </section>
 
     <section class="content-block-vertical">
-      <h3 class="text-h2">Сопроводительные письма</h3>
-      <ul v-if="manuscript.manusc_cover_letters?.length" class="basic-text">
+      <span class="text-h2">Сопроводительные письма</span>
+      <ul v-if="manuscript.manusc_cover_letters?.length" class="basic-text" style="margin: 0px">
         <li v-for="file in manuscript.manusc_cover_letters" :key="file">
           <a :href="downloadUrl(file)" :download="fileName(file)" class="hyperlinks">
             {{ fileName(file) }}
@@ -299,8 +299,8 @@ onMounted(loadRelatedData)
     </section>
 
     <section class="content-block-vertical">
-      <h3 class="text-h2">Редактор(ы)</h3>
-      <ul class="basic-text">
+      <span class="text-h2">Редактор(ы)</span>
+      <ul class="basic-text" style="margin: 0px">
         <li v-for="editor in editors" :key="editor.id">
           {{ formatUserName(editor) }} <span v-if="editor.user_mail">({{ editor.user_mail }})</span>
         </li>
@@ -308,17 +308,19 @@ onMounted(loadRelatedData)
     </section>
 
     <section class="content-block-vertical">
-      <h3 class="text-h2">Литература и ссылки</h3>
-      <ul class="basic-text">
+      <span class="text-h2">Литература и ссылки</span>
+      <ul class="basic-text" style="margin: 0px">
         <li v-for="(item, index) in manuscript.manusc_literature || []" :key="index">{{ item }}</li>
       </ul>
-      <h3 class="text-h2">Благодарности и поддержка</h3>
-      <p class="basic-text">{{ (manuscript.manusc_gratitude || []).join('; ') || 'Нет данных' }}</p>
-      <h3 class="text-h2">Заметка / комментарий</h3>
-      <p class="basic-text">{{ manuscript.manusc_note || 'Нет заметки' }}</p>
+      <span class="text-h2">Благодарности и поддержка</span>
+      <span class="basic-text">{{
+        (manuscript.manusc_gratitude || []).join('; ') || 'Нет данных'
+      }}</span>
+      <span class="text-h2">Заметка / комментарий</span>
+      <span class="basic-text">{{ manuscript.manusc_note || 'Нет заметки' }}</span>
     </section>
 
-    <p v-if="error" class="basic-text" role="alert">{{ error }}</p>
+    <span v-if="error" class="basic-text" role="alert">{{ error }}</span>
 
     <div v-if="manuscript.manusc_state === 'in_work'" class="content-block-horizontal">
       <button type="button" class="general-button" @click="emit('edit')">
@@ -337,7 +339,7 @@ onMounted(loadRelatedData)
 
     <div v-if="showPublishForm" class="overlay-form" role="dialog" aria-modal="true">
       <div class="space-between-form">
-        <h2 class="text-h2">Опубликовать рукопись</h2>
+        <span class="text-h2">Опубликовать рукопись</span>
         <button type="button" class="text-button" @click="showPublishForm = false">
           <span class="basic-text-bold">Закрыть</span>
         </button>
@@ -367,10 +369,10 @@ onMounted(loadRelatedData)
         </select>
       </label>
 
-      <p v-if="!availableReleases.length" class="basic-text">
+      <span v-if="!availableReleases.length" class="basic-text">
         Нет доступных выпусков со статусом «в работе».
-      </p>
-      <p v-if="error" class="basic-text" role="alert">{{ error }}</p>
+      </span>
+      <span v-if="error" class="basic-text" role="alert">{{ error }}</span>
 
       <button
         type="button"
@@ -382,6 +384,6 @@ onMounted(loadRelatedData)
       </button>
     </div>
 
-    <p v-if="files.length === 0" class="basic-text" />
+    <span v-if="files.length === 0" class="basic-text" />
   </div>
 </template>

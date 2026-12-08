@@ -170,6 +170,11 @@ function addCover(event) {
   event.target.value = ''
 }
 
+function resetCover() {
+  cover.value = defaultCover
+  newCover.value = null
+}
+
 async function uploadFiles(files, directory) {
   const result = []
   for (const file of files) {
@@ -266,9 +271,9 @@ onMounted(async () => {
 
 <template>
   <form class="content-block-vertical" @submit.prevent="save">
-    <p class="basic-text" :class="{ 'required-error': triedSubmit && hasValidationErrors }">
+    <span class="basic-text" :class="{ 'required-error': triedSubmit && hasValidationErrors }">
       *—обязательные поля
-    </p>
+    </span>
 
     <label v-if="isMainEditor" class="content-block-vertical">
       <span class="basic-text-bold">Название рукописи *</span>
@@ -277,7 +282,7 @@ onMounted(async () => {
         Заполните название.
       </span>
     </label>
-    <h2 v-else class="text-h2">{{ manuscript.manusc_title }}</h2>
+    <span v-else class="text-h2">{{ manuscript.manusc_title }}</span>
 
     <label class="content-block-vertical">
       <span class="basic-text-bold">Раздел *</span>
@@ -310,7 +315,7 @@ onMounted(async () => {
 
     <template v-if="isMainEditor">
       <section class="content-block-vertical">
-        <h2 class="text-h2">Автор(ы) *</h2>
+        <span class="text-h2">Автор(ы) *</span>
         <input v-model="authorSearch" class="enter-box" placeholder="Поиск по имени или почте" />
         <div class="scroll-container">
           <button
@@ -335,14 +340,14 @@ onMounted(async () => {
         </span>
       </section>
     </template>
-    <p v-else class="basic-text">
+    <span v-else class="basic-text">
       <strong>Автор(ы): </strong>
       {{ selectedAuthorUsers.map(formatUserName).join(', ') || 'Не указаны' }}
-    </p>
+    </span>
 
     <section class="content-block-vertical">
-      <h2 class="text-h2">Файлы рукописи *</h2>
-      <ul class="basic-text">
+      <span class="text-h2">Файлы рукописи *</span>
+      <ul class="basic-text" style="margin: 0px">
         <li v-for="(file, index) in manuscriptFiles" :key="file" class="content-block-horizontal">
           <a :href="toPublicFileUrl(file)" :download="fileName(file)" class="hyperlinks">
             {{ fileName(file) }}
@@ -368,8 +373,8 @@ onMounted(async () => {
     </section>
 
     <section class="content-block-vertical">
-      <h2 class="text-h2">Сопроводительные письма</h2>
-      <ul class="basic-text">
+      <span class="text-h2">Сопроводительные письма</span>
+      <ul class="basic-text" style="margin: 0px">
         <li v-for="(file, index) in coverLetters" :key="file" class="content-block-horizontal">
           <a :href="toPublicFileUrl(file)" :download="fileName(file)" class="hyperlinks">
             {{ fileName(file) }}
@@ -392,16 +397,9 @@ onMounted(async () => {
     </section>
 
     <section class="content-block-vertical">
-      <h2 class="text-h2">Обложка рукописи</h2>
-      <p class="basic-text">{{ newCover?.name || fileName(cover) }}</p>
-      <button
-        type="button"
-        class="text-button"
-        @click="
-          cover = defaultCover
-          newCover = null
-        "
-      >
+      <span class="text-h2">Обложка рукописи</span>
+      <span class="basic-text">{{ newCover?.name || fileName(cover) }}</span>
+      <button type="button" class="text-button" @click="resetCover">
         <span class="basic-text-bold">Удалить / сбросить обложку</span>
       </button>
       <label class="general-button file-picker">
@@ -412,7 +410,7 @@ onMounted(async () => {
 
     <template v-if="isMainEditor">
       <section class="content-block-vertical">
-        <h2 class="text-h2">Редактор(ы)</h2>
+        <span class="text-h2">Редактор(ы)</span>
         <input v-model="editorSearch" class="enter-box" placeholder="Поиск по ФИО или почте" />
         <div class="scroll-container">
           <button
@@ -427,17 +425,17 @@ onMounted(async () => {
             <span class="basic-text">{{ user.user_mail }}</span>
           </button>
         </div>
-        <ul class="basic-text">
+        <ul class="basic-text" style="margin: 0px">
           <li v-for="user in selectedEditorUsers" :key="user.id">
             {{ formatUserName(user) }} ({{ user.user_mail }})
           </li>
         </ul>
       </section>
     </template>
-    <p v-else class="basic-text">
+    <span v-else class="basic-text">
       <strong>Редактор(ы): </strong>
       {{ selectedEditorUsers.map(formatUserName).join(', ') || 'Не назначены' }}
-    </p>
+    </span>
 
     <label class="content-block-vertical">
       <span class="basic-text-bold">Литература и ссылки</span>
@@ -454,9 +452,9 @@ onMounted(async () => {
       <input v-model="form.note" class="enter-box" />
     </label>
 
-    <p v-if="fileError || error" class="basic-text required-error" role="alert">
+    <span v-if="fileError || error" class="basic-text required-error" role="alert">
       {{ fileError || error }}
-    </p>
+    </span>
 
     <div class="content-block-horizontal">
       <button v-if="isDirty" type="submit" class="bright-button" :disabled="isSaving">

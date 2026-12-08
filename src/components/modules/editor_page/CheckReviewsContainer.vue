@@ -64,5 +64,5 @@ onMounted(loadReviews)
 
 <template>
   <ManuscriptsContainer :manuscripts="checkReviewItems" @open="openManuscript" />
-  <p v-if="loadError" class="basic-text" role="alert">{{ loadError }}</p>
+  <span v-if="loadError" class="basic-text" role="alert">{{ loadError }}</span>
 </template>

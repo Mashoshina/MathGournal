@@ -59,7 +59,7 @@ function openManuscript(manuscript) {
       <TasksContent
         v-if="activeSection === 'tasks'"
         :current-user-id="currentUserId"
-        @open="openManuscript()"
+        @open="openManuscript"
       />
 
       <ManuscriptContent

@@ -26,6 +26,7 @@ import UserProfilePage from '@/views/profile_page/UserProfilePage.vue'
 
 import EditorLayout from '@/layouts/editor_page/EditorLayout.vue'
 import EditorPage from '@/views/editor_page/EditorPage.vue'
+import EditorManuscriptPage from '@/views/editor_page/EditorManuscriptPage.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -178,14 +179,14 @@ const router = createRouter({
           component: EditorPage,
         },
         {
-          path: 'tasks/:manuscriptTitle/change',
-          name: 'editor-manuscript-change',
-          component: EditorPage,
-        },
-        {
           path: 'tasks/:manuscriptTitle',
           name: 'editor-manuscript',
-          component: EditorPage,
+          component: EditorManuscriptPage,
+        },
+        {
+          path: 'tasks/:manuscriptTitle/change',
+          name: 'editor-manuscript-change',
+          component: EditorManuscriptPage,
         },
         {
           path: 'manuscripts',
@@ -195,12 +196,12 @@ const router = createRouter({
         {
           path: 'manuscripts/:manuscriptTitle',
           name: 'editor-manuscript-list-item',
-          component: EditorPage,
+          component: EditorManuscriptPage,
         },
         {
           path: 'manuscripts/:manuscriptTitle/change',
           name: 'editor-manuscript-list-item-change',
-          component: EditorPage,
+          component: EditorManuscriptPage,
         },
         {
           path: 'analityc',
