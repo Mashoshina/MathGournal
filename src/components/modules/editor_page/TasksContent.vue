@@ -126,7 +126,7 @@ onMounted(loadData)
 </script>
 
 <template>
-  <section class="content-container">
+  <section class="content-block-vertical">
     <nav class="content-block-horizontal" aria-label="Типы задач редактора">
       <button
         type="button"

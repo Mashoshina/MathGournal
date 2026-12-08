@@ -299,6 +299,21 @@ onMounted(loadRelatedData)
     </section>
 
     <section class="content-block-vertical">
+      <span class="text-h2">Обложка рукописи</span>
+
+      <a
+        v-if="manuscript.manusc_cover"
+        :href="downloadUrl(manuscript.manusc_cover)"
+        :download="fileName(manuscript.manusc_cover)"
+        class="hyperlinks"
+      >
+        {{ fileName(manuscript.manusc_cover) }}
+      </a>
+
+      <span v-else class="basic-text">Обложка не загружена.</span>
+    </section>
+
+    <section class="content-block-vertical">
       <span class="text-h2">Редактор(ы)</span>
       <ul class="basic-text" style="margin: 0px">
         <li v-for="editor in editors" :key="editor.id">

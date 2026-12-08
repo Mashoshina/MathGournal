@@ -63,7 +63,7 @@ function updateManuscript(value) {
 </script>
 
 <template>
-  <section class="content-block-vertical">
+  <div class="content-block-vertical">
     <nav class="content-block-horizontal" aria-label="Разделы рукописи">
       <button
         type="button"
@@ -117,5 +117,5 @@ function updateManuscript(value) {
     />
 
     <ManuscriptHistoryModule v-else :manuscript="manuscript" />
-  </section>
+  </div>
 </template>

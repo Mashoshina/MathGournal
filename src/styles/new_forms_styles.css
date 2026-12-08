@@ -272,7 +272,7 @@
   align-items: flex-start;
   justify-content: flex-start;
   gap: 16px;
-  padding: 32px;
+  padding: 24px 48px;
   background: var(--form-white);
   box-shadow: var(--form-shadow);
   border-radius: 24px;

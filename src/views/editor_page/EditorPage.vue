@@ -55,7 +55,7 @@ function openManuscript(manuscript) {
       @analytics="goToSection('analytics')"
     />
 
-    <div class="editor-page-content">
+    <div class="content-container" style="margin-top: -180px">
       <TasksContent
         v-if="activeSection === 'tasks'"
         :current-user-id="currentUserId"
