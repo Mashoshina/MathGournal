@@ -178,8 +178,28 @@ const router = createRouter({
           component: EditorPage,
         },
         {
+          path: 'tasks/:manuscriptTitle/change',
+          name: 'editor-manuscript-change',
+          component: EditorPage,
+        },
+        {
+          path: 'tasks/:manuscriptTitle',
+          name: 'editor-manuscript',
+          component: EditorPage,
+        },
+        {
           path: 'manuscripts',
           name: 'editor-manuscripts',
+          component: EditorPage,
+        },
+        {
+          path: 'manuscripts/:manuscriptTitle',
+          name: 'editor-manuscript-list-item',
+          component: EditorPage,
+        },
+        {
+          path: 'manuscripts/:manuscriptTitle/change',
+          name: 'editor-manuscript-list-item-change',
           component: EditorPage,
         },
         {

@@ -33,6 +33,16 @@ function goToSection(section) {
   const name = routeNames[section]
   if (name) router.push({ name })
 }
+
+function openManuscript(manuscript) {
+  const section = activeSection.value === 'manuscripts' ? 'manuscripts' : 'tasks'
+  const routeName = section === 'manuscripts' ? 'editor-manuscript-list-item' : 'editor-manuscript'
+
+  router.push({
+    name: routeName,
+    params: { manuscriptTitle: manuscript.manusc_title },
+  })
+}
 </script>
 
 <template>
@@ -46,7 +56,11 @@ function goToSection(section) {
     />
 
     <div class="editor-page-content">
-      <TasksContent v-if="activeSection === 'tasks'" :current-user-id="currentUserId" />
+      <TasksContent
+        v-if="activeSection === 'tasks'"
+        :current-user-id="currentUserId"
+        @open="openManuscript()"
+      />
 
       <ManuscriptContent
         v-else-if="activeSection === 'manuscripts'"

@@ -159,3 +159,6 @@ export const uploadManuscriptFile = async (file, directory) => {
   const { data } = await uploadApi.post('/uploads/manuscripts', body)
   return data
 }
+
+export const updateVolume = (id, changes) =>
+  api.patch(`/volumes/${encodeURIComponent(id)}`, changes)
