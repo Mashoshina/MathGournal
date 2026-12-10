@@ -6,6 +6,7 @@ import { useRoute, useRouter } from 'vue-router'
 import EditorCover from '@/components/common/EditorCover.vue'
 import TasksContent from '@/components/modules/editor_page/TasksContent.vue'
 import ManuscriptContent from '@/components/modules/editor_page/ManuscriptContent.vue'
+import AnalitycModule from '@/components/modules/editor_page/AnalitycModule.vue'
 import { authState } from '@/stores/auth'
 
 const route = useRoute()
@@ -68,10 +69,7 @@ function openManuscript(manuscript) {
         @open="openManuscript"
       />
 
-      <section v-else class="content-container">
-        <h2 class="text-h2">Аналитика</h2>
-        <p class="basic-text">Этот раздел пока находится в разработке.</p>
-      </section>
+      <AnalitycModule v-else :current-user-id="String(currentUserId)" />
     </div>
   </main>
 </template>
