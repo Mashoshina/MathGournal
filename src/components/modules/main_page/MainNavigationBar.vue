@@ -35,6 +35,10 @@ function showPlaceholder(sectionName) {
 function openEditorPage() {
   router.push({ name: 'editor-tasks' })
 }
+
+function openReviewerPage() {
+  router.push({ name: 'reviewer-tasks' })
+}
 </script>
 
 <template>
@@ -60,7 +64,7 @@ function openEditorPage() {
       v-if="canOpenReviewerPage"
       type="button"
       class="text-button main-navigation-role-item"
-      @click="showPlaceholder('Страница рецензента')"
+      @click="openReviewerPage"
     >
       <span class="basic-text-bold">Страница рецензента</span>
     </button>
