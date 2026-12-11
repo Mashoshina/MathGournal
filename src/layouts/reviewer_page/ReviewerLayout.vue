@@ -24,7 +24,7 @@ function openProfile() {
       @profile="openProfile"
     />
 
-    <router-view />
+    <router-view style="margin-top: -48px" />
 
     <SiteFooter />
   </div>

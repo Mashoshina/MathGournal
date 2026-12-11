@@ -143,8 +143,8 @@ onMounted(loadData)
 
 <template>
   <section class="content-block-vertical">
-    <h2 class="text-h2">{{ manuscript.manusc_title }}</h2>
-    <h2 class="text-h2">{{ sectionName }}</h2>
+    <span class="text-h2">{{ manuscript.manusc_title }}</span>
+    <span class="text-h2">{{ sectionName }}</span>
 
     <div v-if="manuscript.manusc_state === 'in_work'" class="content-block-horizontal">
       <span>
@@ -177,13 +177,13 @@ onMounted(loadData)
     </span>
 
     <section class="content-block-vertical">
-      <h2 class="text-h2">Аннотация</h2>
-      <p class="basic-text">{{ manuscript.manusc_annotation || 'Нет аннотации' }}</p>
+      <span class="text-h2">Аннотация</span>
+      <span class="basic-text">{{ manuscript.manusc_annotation || 'Нет аннотации' }}</span>
     </section>
 
     <section class="content-block-vertical">
-      <h2 class="text-h2">Ключевые слова</h2>
-      <ul v-if="manuscript.manusc_key_words?.length" class="basic-text">
+      <span class="text-h2">Ключевые слова</span>
+      <ul v-if="manuscript.manusc_key_words?.length" class="basic-text" style="margin: 0px">
         <li v-for="keyword in manuscript.manusc_key_words" :key="keyword">
           {{ keyword }}
         </li>
@@ -192,8 +192,8 @@ onMounted(loadData)
     </section>
 
     <section class="content-block-vertical">
-      <h2 class="text-h2">Автор(ы)</h2>
-      <ul v-if="authors.length" class="basic-text">
+      <span class="text-h2">Автор(ы)</span>
+      <ul v-if="authors.length" class="basic-text" style="margin: 0px">
         <li v-for="author in authors" :key="author.id">
           {{ formatUserName(author) }}
           <span v-if="author.user_mail">({{ author.user_mail }})</span>
@@ -203,31 +203,39 @@ onMounted(loadData)
     </section>
 
     <section class="content-block-vertical">
-      <h2 class="text-h2">Файл(ы) рукописи</h2>
-      <ul v-if="normalizeFiles(manuscript.manusc_files).length" class="hyperlinks">
+      <span class="text-h2">Файл(ы) рукописи</span>
+      <ul
+        v-if="normalizeFiles(manuscript.manusc_files).length"
+        class="hyperlinks"
+        style="margin: 0px"
+      >
         <li v-for="file in normalizeFiles(manuscript.manusc_files)" :key="file">
           <a :href="toPublicFileUrl(file)" :download="fileName(file)" class="hyperlinks">
             {{ fileName(file) }}
           </a>
         </li>
       </ul>
-      <p v-else class="basic-text">Нет файлов рукописи</p>
+      <span v-else class="basic-text">Нет файлов рукописи</span>
     </section>
 
     <section class="content-block-vertical">
-      <h2 class="text-h2">Файл(ы) сопроводительного письма</h2>
-      <ul v-if="normalizeFiles(manuscript.manusc_cover_letters).length" class="hyperlinks">
+      <span class="text-h2">Файл(ы) сопроводительного письма</span>
+      <ul
+        v-if="normalizeFiles(manuscript.manusc_cover_letters).length"
+        class="hyperlinks"
+        style="margin: 0px"
+      >
         <li v-for="file in normalizeFiles(manuscript.manusc_cover_letters)" :key="file">
           <a :href="toPublicFileUrl(file)" :download="fileName(file)" class="hyperlinks">
             {{ fileName(file) }}
           </a>
         </li>
       </ul>
-      <p v-else class="basic-text">Нет сопроводительного письма</p>
+      <span v-else class="basic-text">Нет сопроводительного письма</span>
     </section>
 
     <section class="content-block-vertical">
-      <h2 class="text-h2">Обложка</h2>
+      <span class="text-h2">Обложка</span>
       <a
         v-if="manuscript.manusc_cover"
         :href="toPublicFileUrl(manuscript.manusc_cover)"
@@ -236,38 +244,38 @@ onMounted(loadData)
       >
         {{ fileName(manuscript.manusc_cover) }}
       </a>
-      <p v-else class="basic-text">Обложка не загружена</p>
+      <span v-else class="basic-text">Обложка не загружена</span>
     </section>
 
     <section class="content-block-vertical">
-      <h2 class="text-h2">Редактор(ы)</h2>
-      <ul v-if="editors.length" class="basic-text">
+      <span class="text-h2">Редактор(ы)</span>
+      <ul v-if="editors.length" class="basic-text" style="margin: 0px">
         <li v-for="editor in editors" :key="editor.id">
           {{ formatUserName(editor) }}
           <span v-if="editor.user_mail">({{ editor.user_mail }})</span>
         </li>
       </ul>
-      <p v-else class="basic-text">Редакторы не назначены</p>
+      <span v-else class="basic-text">Редакторы не назначены</span>
     </section>
 
     <section class="content-block-vertical">
-      <h2 class="text-h2">Литературные ссылки</h2>
-      <ul v-if="manuscript.manusc_literature?.length" class="basic-text">
+      <span class="text-h2">Литературные ссылки</span>
+      <ul v-if="manuscript.manusc_literature?.length" class="basic-text" style="margin: 0px">
         <li v-for="(item, index) in manuscript.manusc_literature" :key="index">
           {{ item }}
         </li>
       </ul>
-      <p v-else class="basic-text">Нет литературных ссылок</p>
+      <span v-else class="basic-text">Нет литературных ссылок</span>
     </section>
 
     <section class="content-block-vertical">
-      <h2 class="text-h2">Благодарности и поддержка</h2>
-      <ul v-if="manuscript.manusc_gratitude?.length" class="basic-text">
+      <span class="text-h2">Благодарности и поддержка</span>
+      <ul v-if="manuscript.manusc_gratitude?.length" class="basic-text" style="margin: 0px">
         <li v-for="(item, index) in manuscript.manusc_gratitude" :key="index">
           {{ item }}
         </li>
       </ul>
-      <p v-else class="basic-text">Благодарности не указаны</p>
+      <span v-else class="basic-text">Благодарности не указаны</span>
     </section>
 
     <section class="content-block-vertical">
@@ -287,6 +295,6 @@ onMounted(loadData)
       </span>
     </button>
 
-    <p v-if="error" class="basic-text" role="alert">{{ error }}</p>
+    <span v-if="error" class="basic-text" role="alert">{{ error }}</span>
   </section>
 </template>

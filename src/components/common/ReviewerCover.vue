@@ -4,23 +4,32 @@
 --------------------------------------------->
 
 <script setup>
-import { ref } from 'vue'
+import { ref, watch } from 'vue'
 
-// Активный раздел рецензента
-const activeSection = ref('reviews')
+const props = defineProps({
+  activeSection: {
+    type: String,
+    default: 'tasks',
+  },
+})
 
-// События, передаваемые родительскому компоненту
-const emit = defineEmits(['home', 'reviews', 'manuscripts', 'invitations'])
+const emit = defineEmits(['home', 'tasks', 'manuscripts', 'invites'])
+const activeSection = ref(props.activeSection)
 
-// Переход на главную страницу
-const goHome = () => {
-  emit('home')
-}
+watch(
+  () => props.activeSection,
+  (section) => {
+    activeSection.value = section
+  },
+)
 
-// Выбор раздела рецензента
-const selectSection = (section) => {
+function selectSection(section) {
   activeSection.value = section
   emit(section)
+}
+
+function goHome() {
+  emit('home')
 }
 </script>
 
@@ -39,11 +48,11 @@ const selectSection = (section) => {
       <button
         type="button"
         class="navigation-big"
-        :class="{ 'is-pressed': activeSection === 'reviews' }"
-        :aria-pressed="activeSection === 'reviews'"
-        @click="selectSection('reviews')"
+        :class="{ 'is-pressed': activeSection === 'tasks' }"
+        :aria-pressed="activeSection === 'tasks'"
+        @click="selectSection('tasks')"
       >
-        <span class="text-h2">Текущие рецензии</span>
+        <span class="text-h2">Текущие задачи</span>
       </button>
 
       <button
@@ -59,9 +68,9 @@ const selectSection = (section) => {
       <button
         type="button"
         class="navigation-big"
-        :class="{ 'is-pressed': activeSection === 'invitations' }"
-        :aria-pressed="activeSection === 'invitations'"
-        @click="selectSection('invitations')"
+        :class="{ 'is-pressed': activeSection === 'invites' }"
+        :aria-pressed="activeSection === 'invites'"
+        @click="selectSection('invites')"
       >
         <span class="text-h2">Приглашения</span>
       </button>
