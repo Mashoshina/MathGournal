@@ -114,18 +114,21 @@ watch(currentUserId, loadManuscripts, { immediate: true })
           v-if="activeSection === 'tasks'"
           :manuscripts="reviewerManuscripts"
           :current-user-id="currentUserId"
+          @open="openManuscript"
         />
 
         <ManuscriptsContent
           v-else-if="activeSection === 'manuscripts'"
           :manuscripts="reviewerManuscripts"
           :current-user-id="currentUserId"
+          @open="openManuscript"
         />
 
         <InvitesContent
           v-else
           :manuscripts="reviewerManuscripts"
           :current-user-id="currentUserId"
+          @open="openManuscript"
         />
       </template>
     </section>
