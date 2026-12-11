@@ -29,6 +29,8 @@ import EditorPage from '@/views/editor_page/EditorPage.vue'
 import EditorManuscriptPage from '@/views/editor_page/EditorManuscriptPage.vue'
 
 import ReviewerLayout from '@/layouts/reviewer_page/ReviewerLayout.vue'
+import ReviewerPage from '@/views/reviewer_page/ReviewerPage.vue'
+import ReviewerManuscriptPage from '@/views/reviewer_page/ReviewerManuscriptPage.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -218,7 +220,40 @@ const router = createRouter({
       component: ReviewerLayout,
       meta: { requiresAuth: true },
       children: [
-        // Замените заглушку на будущую страницу рецензента.
+        {
+          path: '',
+          redirect: { name: 'reviewer-tasks' },
+        },
+        {
+          path: 'tasks',
+          name: 'reviewer-tasks',
+          component: ReviewerPage,
+        },
+        {
+          path: 'tasks/:manuscriptTitle',
+          name: 'reviewer-task',
+          component: ReviewerManuscriptPage,
+        },
+        {
+          path: 'manuscripts',
+          name: 'reviewer-manuscripts',
+          component: ReviewerPage,
+        },
+        {
+          path: 'manuscripts/:manuscriptTitle',
+          name: 'reviewer-manuscript',
+          component: ReviewerManuscriptPage,
+        },
+        {
+          path: 'invites',
+          name: 'reviewer-invites',
+          component: ReviewerPage,
+        },
+        {
+          path: 'invites/:manuscriptTitle',
+          name: 'reviewer-invite',
+          component: ReviewerManuscriptPage,
+        },
       ],
     },
     /*----------------------------------------------*/

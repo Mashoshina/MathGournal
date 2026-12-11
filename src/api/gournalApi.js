@@ -160,5 +160,14 @@ export const uploadManuscriptFile = async (file, directory) => {
   return data
 }
 
+/* Загрузка файла рецензии */
+export const uploadReviewFile = async (file) => {
+  const body = new FormData()
+  body.append('file', file)
+
+  const { data } = await uploadApi.post('/uploads/reviews', body)
+  return data
+}
+
 export const updateVolume = (id, changes) =>
   api.patch(`/volumes/${encodeURIComponent(id)}`, changes)

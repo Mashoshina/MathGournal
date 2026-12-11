@@ -1,6 +1,7 @@
 <script setup>
 import ProfileManuscriptContent from '@/components/modules/profile_page/ManuscriptContentModule.vue'
 import EditorManuscriptContent from '@/components/modules/editor_page/ManuscriptContentModule.vue'
+import ReviewerManuscriptContent from '@/components/modules/reviewer_page/ManuscriptContentModule.vue'
 
 defineProps({
   manuscript: { type: Object, required: true },
@@ -14,11 +15,18 @@ defineProps({
 </script>
 
 <template>
-  <EditorManuscriptContent
-    v-if="mode === 'editor'"
+  <ReviewerManuscriptContent
+    v-if="mode === 'reviewer'"
     :manuscript="manuscript"
     :current-user-id="currentUserId"
   />
+
+  <EditorManuscriptContent
+    v-else-if="mode === 'editor'"
+    :manuscript="manuscript"
+    :current-user-id="currentUserId"
+  />
+
   <ProfileManuscriptContent
     v-else
     :manuscript="manuscript"

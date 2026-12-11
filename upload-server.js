@@ -118,6 +118,32 @@ app.post('/uploads/manuscripts', upload.single('file'), async (req, res) => {
   }
 })
 
+app.post('/uploads/reviews', upload.single('file'), async (req, res) => {
+  try {
+    if (!req.file) {
+      return res.status(400).json({ message: 'Файл не получен.' })
+    }
+
+    const allowedExtensions = ['.dox', '.docx', '.pdf', '.txt']
+    const extension = path.extname(req.file.originalname).toLowerCase()
+
+    if (!allowedExtensions.includes(extension)) {
+      return res.status(400).json({ message: 'Допустимые форматы: docx, dox, pdf, txt.' })
+    }
+
+    const targetDirectory = path.resolve(cwd(), 'public/reviews')
+    await fs.mkdir(targetDirectory, { recursive: true })
+
+    const requestedFilename = sanitizeFilename(req.file.originalname)
+    const filename = await saveWithUniqueName(targetDirectory, requestedFilename, req.file.buffer)
+
+    return res.json({ filename })
+  } catch (error) {
+    console.error('Ошибка сохранения рецензии:', error)
+    return res.status(500).json({ message: 'Не удалось сохранить файл рецензии.' })
+  }
+})
+
 app.listen(port, () => {
   console.log(`Upload server запущен: http://localhost:${port}`)
 })

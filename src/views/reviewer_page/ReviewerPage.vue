@@ -89,6 +89,20 @@ function goToSection(section) {
   if (routeName) router.push({ name: routeName })
 }
 
+function openManuscript({ manuscript, mode }) {
+  const routeNames = {
+    tasks: 'reviewer-task',
+    manuscripts: 'reviewer-manuscript',
+    invites: 'reviewer-invite',
+  }
+
+  router.push({
+    name: routeNames[activeSection.value],
+    params: { manuscriptTitle: manuscript.manusc_title },
+    query: { mode },
+  })
+}
+
 watch(currentUserId, loadManuscripts, { immediate: true })
 </script>
 
