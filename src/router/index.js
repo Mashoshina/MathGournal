@@ -28,6 +28,8 @@ import EditorLayout from '@/layouts/editor_page/EditorLayout.vue'
 import EditorPage from '@/views/editor_page/EditorPage.vue'
 import EditorManuscriptPage from '@/views/editor_page/EditorManuscriptPage.vue'
 
+import ReviewerLayout from '@/layouts/reviewer_page/ReviewerLayout.vue'
+
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
@@ -208,6 +210,15 @@ const router = createRouter({
           name: 'editor-analytics',
           component: EditorPage,
         },
+      ],
+    },
+    /*---------------Страница рецензента----------------*/
+    {
+      path: '/reviewer',
+      component: ReviewerLayout,
+      meta: { requiresAuth: true },
+      children: [
+        // Замените заглушку на будущую страницу рецензента.
       ],
     },
     /*----------------------------------------------*/
